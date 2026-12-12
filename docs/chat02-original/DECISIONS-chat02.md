@@ -1,0 +1,17 @@
+# DECISIONS-chat02
+
+| id | date | decision | options considered | reason | affects | reversible |
+|---|---|---|---|---|---|---|
+| DR-02-001 | 2026-11-14 | Store canonical metric values (cm, kg, %) plus what the user entered (`enteredValue`, `enteredUnit`). Imperial is entry/display only. | Store as entered; store per-profile system | One canonical unit keeps charts, BMI and export consistent when the user switches systems; entered value keeps audit trail | Chat 11 (schema), Chat 02 | Yes (migration) |
+| DR-02-002 | 2026-11-14 | Validation ranges: height 100-250 cm; weight 20-500 kg; body fat 2-70 %; fat mass 0.5-300 kg; muscle mass 5-150 kg (hard). Soft warnings outside 130-220 cm, 35-250 kg, 4-60 %, 1-200 kg, 10-100 kg. | Hard-only ranges; no soft layer | Reject typos and unit mistakes without blocking real but unusual adults; soft layer lets the user confirm. Plausibility checks only, not clinical thresholds | Chat 02 | Yes |
+| DR-02-003 | 2026-11-14 | BMI is derived at read time and never stored. | Store BMI with each weight | Avoids stale values after height corrections | Chat 11 | Yes |
+| DR-02-004 | 2026-11-14 | BMI uses the latest height on or before each weight date; if none, the earliest known height, flagged `heightFromLater`. | Always latest height | Historically coherent, transparent when assumed | Chat 02 | Yes |
+| DR-02-005 | 2026-11-14 | No BMI category labels, no goal lines, no good/bad colours; single neutral chart colour. | WHO category bands | Neutral wording rule; bands read as judgement. Showing them would be a wording/clinical decision for the user (A9) | Chat 01 (chart styling), Chat 12 | Yes, but needs user approval to add |
+| DR-02-006 | 2026-11-14 | Source required for every entry; method required for composition types and `other`, optional for height/weight. | Method always required | Matches the rule "each body-composition value shows source and method" without burdening height/weight | Chat 02 | Yes |
+| DR-02-007 | 2026-11-14 | No "clinically verified" state exists in the MVP. Every value shows "Not clinically verified". | Verified flag for clinic reports | Rule: never present entered values as verified; professional verification is Phase 3 | Chat 12 | Yes |
+| DR-02-008 | 2026-11-14 | Corrections keep prior versions in `history`; delete is soft with restore; hard delete (`purge`) exists for user data deletion. | Overwrite in place | "Correction" and "historical records" requirements; transparency | Chat 11, Chat 12 | Yes |
+| DR-02-009 | 2026-11-14 | Core is framework-neutral ES modules with no dependencies; messages are i18n keys with `en.json` as source. | Wait for Chat 01's framework | A4: start with requirements and logic; wait only for UI template | Chat 01, all | Yes |
+| DR-02-010 | 2026-11-14 | Charts are code-drawn SVG strings with CSS-variable colours and a table alternative. | Chart library | No dependency, no third-party code, accessible | Chat 01 | Yes |
+| DR-02-011 | 2026-11-14 | Events carry `{id, type, date}` only, never values. | Include values | Keeps class C data out of the event bus and logs | Chat 11 | Yes |
+| DR-02-012 | 2026-11-14 | "Other measure" is generic (name, unit, value) and is not a waist/blood-pressure/heart-rate feature. | Build waist now | Proposal: those items are not built now | Chat 02 | Yes |
+| DR-02-013 | 2026-11-14 | CSV export neutralises cells starting with = + - @ tab CR (prefix `'`). | Raw export | Prevents spreadsheet formula injection from free-text notes | Chat 02 | Yes |

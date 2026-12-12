@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<script src="../shared/kyrosia-gate.js" data-back="wellness"></script>
+<link rel="icon" type="image/png" href="../assets/icons/icon-192.png">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Crystal Focus - Cognitive Wellness & Attention</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body><style>
+#argyria-universal-home{position:fixed;z-index:2147483647;top:12px;left:12px;padding:10px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.35);background:rgba(8,13,28,.92);color:#fff;text-decoration:none;font:700 14px system-ui,-apple-system,sans-serif;box-shadow:0 6px 22px rgba(0,0,0,.35);backdrop-filter:blur(8px)}
+</style><a id="argyria-universal-home" href="../index.html#/wellness" aria-label="Return to Kyrosia">← Kyrosia</a>
+  <canvas id="particle-canvas"></canvas>
+
+  <div class="app-container">
+    <header class="app-header">
+      <h1>Crystal Focus</h1>
+      <p class="subtitle">Cognitive Memory & Mindful Attention</p>
+    </header>
+
+    <nav class="mode-selector">
+      <button class="nav-btn active" data-tab="breath">Pulse</button>
+      <button class="nav-btn" data-tab="memory">Grid</button>
+      <button class="nav-btn" data-tab="ambient">Chime</button>
+    </nav>
+
+    <main class="content-area">
+      <!-- Mode 1: Mindful Pulse / Concentration Anchor -->
+      <section id="breath-mode" class="mode-section active">
+        <div class="glass-card">
+          <h3>Concentration Anchor</h3>
+          <p class="sub-instruction">Helps build sustained attention and calm mental focus.</p>
+          <div class="breathing-circle-wrapper">
+            <div class="breathing-circle" id="breath-node"></div>
+            <div class="breathing-glow"></div>
+          </div>
+          <p id="breath-instruction" class="instruction">Tap and hold as long as necessary to anchor your attention.</p>
+          <div class="stats-row">
+            <span>Mindful Focus Score: <strong id="focus-score">0</strong></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mode 2: Cognitive Memory Sequence Challenge -->
+      <section id="memory-mode" class="mode-section">
+        <div class="glass-card">
+          <p class="instruction" id="memory-status">Press Start to Begin Cognitive Sequence</p>
+          <div class="crystal-grid">
+            <button class="crystal-btn" data-id="0" style="--glow-color: #7000ff;"></button>
+            <button class="crystal-btn" data-id="1" style="--glow-color: #00f0ff;"></button>
+            <button class="crystal-btn" data-id="2" style="--glow-color: #ff0077;"></button>
+            <button class="crystal-btn" data-id="3" style="--glow-color: #00ffaa;"></button>
+          </div>
+          <div class="control-row">
+            <button id="start-memory-btn" class="action-btn primary">Start</button>
+            <button id="pause-memory-btn" class="action-btn secondary" disabled>Pause</button>
+            <button id="stop-memory-btn" class="action-btn danger" disabled>Stop</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mode 3: Ambient Resonance & Relaxation -->
+      <section id="ambient-mode" class="mode-section">
+        <div class="glass-card">
+          <h3>Ambient Resonance</h3>
+          <p class="instruction">Calm soundscapes for focused meditation</p>
+          <div class="ambient-controls">
+            <button id="toggle-drone" class="ambient-btn">
+              <span class="icon">✨</span> 432Hz Cosmic Sound
+            </button>
+            <button id="toggle-chimes" class="ambient-btn">
+              <span class="icon">🎐</span> Wind Chimes
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>Argyria Midterm Project • Cognitive Wellness Experience</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

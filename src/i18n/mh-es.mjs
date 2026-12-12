@@ -1,0 +1,23 @@
+// My Health strings, Spanish (draft translation, needs native review).
+export default {
+  'mh.myhealth.title': 'Mi salud', 'mh.myhealth.height': 'Estatura', 'mh.myhealth.weight': 'Peso', 'mh.myhealth.bodyComposition': 'Composición corporal', 'mh.myhealth.bmi': 'IMC',
+  'mh.type.height': 'Estatura', 'mh.type.weight': 'Peso', 'mh.type.body_fat_pct': 'Grasa corporal', 'mh.type.fat_mass': 'Masa grasa', 'mh.type.muscle_mass': 'Masa muscular', 'mh.type.other': 'Otra medida',
+  'mh.source.manual': 'Introducido por ti', 'mh.source.smart_scale': 'Báscula inteligente', 'mh.source.clinic_report': 'Informe clínico (introducido por ti)', 'mh.source.gym_device': 'Aparato del gimnasio',
+  'mh.source.imported_file': 'Archivo importado', 'mh.source.other': 'Otra fuente',
+  'mh.method.bioimpedance': 'Bioimpedancia', 'mh.method.dexa': 'Densitometría DEXA', 'mh.method.skinfold': 'Plicómetro', 'mh.method.tape_measure': 'Cinta métrica', 'mh.method.scale': 'Báscula',
+  'mh.method.stadiometer': 'Tallímetro', 'mh.method.self_estimate': 'Tu propia estimación', 'mh.method.calculated': 'Calculado', 'mh.method.other': 'Otro método',
+  'mh.verification.notClinicallyVerified': 'No verificado clínicamente',
+  'mh.bmi.note': 'El IMC se calcula con tu estatura y tu peso. Es un indicador, no una valoración de salud.',
+  'mh.bmi.unavailable.under18': 'El IMC no se muestra.', 'mh.bmi.unavailable.noHeight': 'Añade una estatura para ver el IMC.', 'mh.bmi.unavailable.noWeight': 'Añade un peso para ver el IMC.',
+  'mh.bmi.heightFromLater': 'Usa una estatura que introdujiste en una fecha posterior.',
+  'mh.empty.history': 'Aún no hay registros. Añade el primero cuando quieras.',
+  'mh.err.type.invalid': 'Elige una medida.', 'mh.err.value.required': 'Introduce un valor.', 'mh.err.value.invalid': 'Introduce un número, por ejemplo 70,5.',
+  'mh.err.value.outOfRange': 'Introduce un valor entre {min} y {max} {unit}.', 'mh.err.unit.invalid': 'Elige una unidad de la lista.', 'mh.err.unit.required': 'Introduce una unidad.',
+  'mh.err.unit.tooLong': 'La unidad puede tener hasta {max} caracteres.', 'mh.err.name.required': 'Ponle un nombre a esta medida.', 'mh.err.name.tooLong': 'El nombre puede tener hasta {max} caracteres.',
+  'mh.err.date.required': 'Elige una fecha.', 'mh.err.date.invalid': 'Esa fecha no es válida.', 'mh.err.date.future': 'La fecha no puede ser futura.', 'mh.err.date.tooOld': 'La fecha no puede ser anterior a 1900.',
+  'mh.err.source.required': 'Elige de dónde viene este valor.', 'mh.err.source.invalid': 'Elige una fuente de la lista.', 'mh.err.method.required': 'Elige cómo se midió este valor.',
+  'mh.err.method.invalid': 'Elige un método de la lista.', 'mh.err.note.tooLong': 'La nota puede tener hasta {max} caracteres.', 'mh.err.record.notFound': 'No se encontró este registro.',
+  'mh.err.type.immutable': 'El tipo de un registro no se puede cambiar. Añade un registro nuevo.',
+  'mh.warn.unusualValue': 'Está fuera del rango habitual ({min} a {max} {unit}). ¿Guardarlo de todos modos?', 'mh.warn.massExceedsWeight': 'Es mayor que tu peso reciente. ¿Guardarlo de todos modos?',
+  'mh.export.note': 'Los valores son los introducidos o los que da la fuente indicada. No están verificados clínicamente. El IMC es un indicador, no una valoración de salud.',
+};

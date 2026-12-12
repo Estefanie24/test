@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<script src="../shared/kyrosia-gate.js" data-back="wellness"></script>
+<link rel="icon" type="image/png" href="../assets/icons/icon-192.png">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<title>Relaxation Sanctuary</title>
+
+<style>
+:root {
+    --ink: #eaf7ff;
+    --muted: #b7cbd9;
+    --card: rgba(10, 25, 48, 0.82);
+    --accent: #79eaff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--ink);
+    background:
+        radial-gradient(circle at 50% 12%, #315d84 0%, #142944 42%, #07111f 100%);
+}
+
+main {
+    max-width: 720px;
+    margin: auto;
+    padding: 20px 16px 40px;
+}
+
+header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+h1 {
+    margin: 0;
+    font-size: clamp(1.6rem, 6vw, 2.4rem);
+}
+
+.subtitle,
+.note {
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid rgba(150, 225, 255, 0.18);
+    border-radius: 26px;
+    padding: 22px;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.3);
+}
+
+button, select {
+    border: 0;
+    border-radius: 16px;
+    padding: 13px 17px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    background: linear-gradient(135deg, #73e6ff, #d8faff);
+    color: #07111f;
+    outline: none;
+}
+
+select {
+    appearance: none;
+    -webkit-appearance: none;
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--ink);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    text-align-last: center;
+}
+
+select option {
+    background: #0f233a;
+    color: var(--ink);
+}
+
+button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.secondary {
+    background: rgba(255, 255, 255, 0.10);
+    color: var(--ink);
+    border: 1px solid rgba(255, 255, 255, 0.20);
+}
+
+.center {
+    text-align: center;
+}
+
+/* Breathing and sparkle area */
+.scene {
+    position: relative;
+    height: 330px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 22px;
+    background:
+        radial-gradient(
+            circle at 50% 50%,
+            rgba(81, 153, 195, 0.25),
+            transparent 65%
+        );
+    touch-action: manipulation;
+    cursor: pointer;
+}
+
+.orb {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    position: relative;
+    z-index: 2;
+
+    background:
+        radial-gradient(
+            circle at 35% 30%,
+            #ffffff,
+            #c2f7ff 10%,
+            #66dfff 38%,
+            #7656d7 72%,
+            #27164e
+        );
+
+    box-shadow:
+        0 0 30px #75eaff,
+        0 0 80px rgba(113, 102, 255, 0.55);
+}
+
+.breathe {
+    animation: breathe 8s ease-in-out infinite;
+}
+
+@keyframes breathe {
+    0%, 100% {
+        transform: scale(0.78);
+    }
+
+    50% {
+        transform: scale(1.42);
+    }
+}
+
+/* Magical sparkles */
+.sparkle {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: white;
+
+    box-shadow:
+        0 0 8px 2px #79eaff,
+        0 0 20px 5px rgba(140, 120, 255, 0.55);
+
+    pointer-events: none;
+
+    animation: sparkleMove 1.4s ease-out forwards;
+}
+
+@keyframes sparkleMove {
+    0% {
+        transform: translate(0, 0) scale(0.4);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    100% {
+        transform:
+            translate(var(--dx), var(--dy))
+            scale(0);
+        opacity: 0;
+    }
+}
+
+.phase {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-top: 14px;
+}
+
+.count {
+    font-size: 2.7rem;
+    color: #bdf4ff;
+    font-weight: 800;
+    margin: 8px;
+}
+
+.timer-display {
+    font-size: 1.1rem;
+    color: var(--accent);
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.controls, .settings {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+}
+
+#status {
+    color: #bdf4ff;
+    min-height: 2.5em;
+    line-height: 1.4;
+}
+
+audio {
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<main>
+
+<header>
+    <div>
+        <h1>🌙 Relaxation Sanctuary</h1>
+        <p class="subtitle">
+            Breathe slowly and tap the sanctuary to release magical sparkles.
+        </p>
+    </div>
+
+    <button class="secondary" id="homeBtn">
+        ← Home
+    </button>
+</header>
+
+
+<section class="card center">
+
+    <!-- Orb and sparkle area -->
+    <div class="scene" id="scene">
+        <div class="orb" id="orb"></div>
+    </div>
+
+    <div class="phase" id="phase">
+        Ready to begin
+    </div>
+
+    <div class="count" id="count">
+        —
+    </div>
+
+    <div class="timer-display" id="timerDisplay">
+        Session Duration: Unlimited
+    </div>
+
+    <p id="status">
+        Select your time and soundscape, then start breathing.
+    </p>
+
+    <!-- Settings options -->
+    <div class="settings">
+        <select id="durationSelect" aria-label="Session Duration">
+            <option value="0">⏱️ Unlimited Time</option>
+            <option value="60">⏱️ 1 Minute</option>
+            <option value="180">⏱️ 3 Minutes</option>
+            <option value="300">⏱️ 5 Minutes</option>
+            <option value="600">⏱️ 10 Minutes</option>
+        </select>
+
+        <select id="audioSelect" aria-label="Soundscape Selector">
+            <option value="cosmic">🌌 Cosmic Ambient (Synth)</option>
+            <option value="waves">🌊 Ocean Waves (Synth)</option>
+            <option value="rain">🌧️ Gentle Rain (Synth)</option>
+            <option value="bowl">🥣 Singing Bowl (Synth)</option>
+            <option value="file">🎶 Local File (ambient-sanctuary.wav)</option>
+            <option value="none">🔇 Mute Audio</option>
+        </select>
+    </div>
+
+    <!-- All activity buttons -->
+    <div class="controls">
+
+        <button id="start">
+            Start breathing
+        </button>
+
+        <button id="stop" class="secondary" disabled>
+            Stop
+        </button>
+
+    </div>
+
+    <!-- Audio Element for local file fallback -->
+    <audio id="ambientFile" loop preload="auto">
+        <source src="audio/ambient-sanctuary.wav" type="audio/wav">
+    </audio>
+
+    <p class="note">
+        Tapping the sanctuary area creates visual sparkles around the breathing orb.
+        This activity supports mindfulness and relaxation and is not a medical treatment.
+    </p>
+
+</section>
+
+</main>
+
+<script>
+
+/* Helper */
+const $ = (id) => document.getElementById(id);
+
+/* =========================
+   SYNTHESIZED AUDIO (Web Audio API)
+========================= */
+
+let audioCtx = null;
+let synthGain = null;
+let activeNodes = [];
+
+function initAudioContext() {
+    if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+            audioCtx = new AudioContextClass();
+        }
+    }
+    if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+    }
+}
+
+function stopAllAudio() {
+    activeNodes.forEach(node => {
+        try { node.stop(); } catch(e){}
+        try { node.disconnect(); } catch(e){}
+    });
+    activeNodes = [];
+    
+    const localAudio = $("ambientFile");
+    localAudio.pause();
+    localAudio.currentTime = 0;
+}
+
+function playSelectedAudio() {
+    stopAllAudio();
+    initAudioContext();
+    
+    const choice = $("audioSelect").value;
+    if (choice === "none") return;
+    
+    if (choice === "file") {
+        $("ambientFile").play().catch(err => {
+            console.warn("Local file playback prevented or missing:", err);
+            $("status").textContent = "Local file requires 'audio/ambient-sanctuary.wav'. Switching to Synth Ambient.";
+            $("audioSelect").value = "cosmic";
+            playSelectedAudio();
+        });
+        return;
+    }
+
+    if (!audioCtx) return;
+
+    synthGain = audioCtx.createGain();
+    synthGain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+    synthGain.connect(audioCtx.destination);
+
+    if (choice === "cosmic") {
+        const freqs = [55, 110, 164.81, 220, 277.18];
+        freqs.forEach(freq => {
+            const osc = audioCtx.createOscillator();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            
+            const lfo = audioCtx.createOscillator();
+            lfo.frequency.value = 0.1 + Math.random() * 0.1;
+            const lfoGain = audioCtx.createGain();
+            lfoGain.gain.value = 2;
+            lfo.connect(lfoGain);
+            lfoGain.connect(osc.frequency);
+            
+            osc.connect(synthGain);
+            osc.start();
+            lfo.start();
+            activeNodes.push(osc, lfo);
+        });
+    } 
+    else if (choice === "waves" || choice === "rain") {
+        const bufferSize = audioCtx.sampleRate * 2;
+        const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const output = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+            output[i] = Math.random() * 2 - 1;
+        }
+
+        const whiteNoise = audioCtx.createBufferSource();
+        whiteNoise.buffer = noiseBuffer;
+        whiteNoise.loop = true;
+
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = choice === "waves" ? "lowpass" : "bandpass";
+        filter.frequency.setValueAtTime(choice === "waves" ? 300 : 800, audioCtx.currentTime);
+
+        const lfo = audioCtx.createOscillator();
+        lfo.frequency.value = choice === "waves" ? 0.12 : 0.4;
+        const lfoGain = audioCtx.createGain();
+        lfoGain.gain.value = choice === "waves" ? 250 : 300;
+        
+        lfo.connect(lfoGain);
+        lfoGain.connect(filter.frequency);
+
+        whiteNoise.connect(filter);
+        filter.connect(synthGain);
+
+        whiteNoise.start();
+        lfo.start();
+        activeNodes.push(whiteNoise, lfo);
+    }
+    else if (choice === "bowl") {
+        const baseFreq = 216;
+        const harmonics = [1, 2.76, 5.4, 8.9];
+        harmonics.forEach(h => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(baseFreq * h, audioCtx.currentTime);
+            gain.gain.setValueAtTime(0.2 / h, audioCtx.currentTime);
+            
+            osc.connect(gain);
+            gain.connect(synthGain);
+            osc.start();
+            activeNodes.push(osc);
+        });
+    }
+}
+
+
+/* =========================
+   BREATHING ACTIVITY & TIMER
+========================= */
+
+let breathingInterval = null;
+let countdownInterval = null;
+let seconds = 0;
+let remainingSeconds = 0;
+let running = false;
+
+function updateBreathing() {
+    const t = seconds % 8;
+
+    if (t < 4) {
+        $("phase").textContent = "Breathe in";
+        $("count").textContent = 4 - t;
+    } else {
+        $("phase").textContent = "Breathe out";
+        $("count").textContent = 8 - t;
+    }
+
+    seconds++;
+}
+
+function updateCountdown() {
+    if (remainingSeconds <= 0) {
+        stopSession("Session complete! Mindful breath period ended.");
+        return;
+    }
+    remainingSeconds--;
+    formatTimerDisplay(remainingSeconds);
+}
+
+function formatTimerDisplay(totalSecs) {
+    if (totalSecs <= 0 && $("durationSelect").value === "0") {
+        $("timerDisplay").textContent = "Session Duration: Unlimited";
+        return;
+    }
+    const mins = Math.floor(totalSecs / 60);
+    const secs = totalSecs % 60;
+    $("timerDisplay").textContent = `Time Remaining: ${mins}:${secs < 10 ? '0' : ''}${secs}`;
+}
+
+$("start").addEventListener("click", () => {
+    if (running) return;
+
+    running = true;
+    seconds = 0;
+
+    const selectedDuration = parseInt($("durationSelect").value, 10);
+    remainingSeconds = selectedDuration;
+
+    $("orb").classList.add("breathe");
+    $("start").disabled = true;
+    $("stop").disabled = false;
+    $("durationSelect").disabled = true;
+
+    $("status").textContent = "Follow the glowing orb at your own comfortable pace.";
+
+    playSelectedAudio();
+
+    updateBreathing();
+    breathingInterval = setInterval(updateBreathing, 1000);
+
+    if (selectedDuration > 0) {
+        formatTimerDisplay(remainingSeconds);
+        countdownInterval = setInterval(updateCountdown, 1000);
+    } else {
+        $("timerDisplay").textContent = "Session Duration: Unlimited";
+    }
+});
+
+function stopSession(statusMsg = "Your mindful pause is complete.") {
+    if (window.__kyStart && Date.now() - window.__kyStart >= 30000) KyrosiaGate.recordAction("relax", "relaxation-sanctuary");
+    window.__kyStart = 0;
+    running = false;
+
+    clearInterval(breathingInterval);
+    clearInterval(countdownInterval);
+    stopAllAudio();
+
+    $("orb").classList.remove("breathe");
+    $("phase").textContent = "Session paused";
+    $("count").textContent = "—";
+
+    $("start").disabled = false;
+    $("stop").disabled = true;
+    $("durationSelect").disabled = false;
+
+    $("status").textContent = statusMsg;
+    formatTimerDisplay(parseInt($("durationSelect").value, 10));
+}
+
+$("stop").addEventListener("click", () => stopSession());
+$("start").addEventListener("click", () => { window.__kyStart = Date.now(); });
+
+$("durationSelect").addEventListener("change", (e) => {
+    const val = parseInt(e.target.value, 10);
+    formatTimerDisplay(val);
+});
+
+$("audioSelect").addEventListener("change", () => {
+    if (running) {
+        playSelectedAudio();
+    }
+});
+
+
+/* =========================
+   TOUCH SPARKLES
+========================= */
+
+function createSparkles(intensity = 1, originX = null, originY = null) {
+    const scene = $("scene");
+    const amount = Math.max(4, Math.min(12, Math.round(4 + intensity * 3)));
+
+    for (let i = 0; i < amount; i++) {
+        const sparkle = document.createElement("span");
+        sparkle.className = "sparkle";
+
+        const angle = Math.random() * Math.PI * 2;
+        const distance = 40 + Math.random() * 110;
+
+        if (originX !== null && originY !== null) {
+            sparkle.style.left = originX + "px";
+            sparkle.style.top = originY + "px";
+        } else {
+            sparkle.style.left = (50 + (Math.random() - 0.5) * 25) + "%";
+            sparkle.style.top = (50 + (Math.random() - 0.5) * 25) + "%";
+        }
+
+        sparkle.style.setProperty("--dx", Math.cos(angle) * distance + "px");
+        sparkle.style.setProperty("--dy", Math.sin(angle) * distance + "px");
+
+        scene.appendChild(sparkle);
+
+        setTimeout(() => sparkle.remove(), 1400);
+    }
+}
+
+// Tap/Click to spawn sparkles
+$("scene").addEventListener("click", (e) => {
+    const rect = $("scene").getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    createSparkles(1.5, x, y);
+});
+
+
+/* =========================
+   HOME BUTTON
+========================= */
+
+$("homeBtn").addEventListener("click", () => {
+    window.location.href = "../index.html#/wellness";
+});
+
+</script>
+
+</body>
+</html>
