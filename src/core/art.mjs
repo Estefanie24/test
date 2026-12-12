@@ -32,6 +32,11 @@ export const ICONS = {
   camera: I('<path d="M3 8h3.5L8 5.5h8L17.5 8H21v11H3Z"/><circle cx="12" cy="13" r="3.5"/>'),
   record: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" fill="currentColor"/></svg>',
   back: I('<path d="M15 5l-7 7 7 7"/>'),
+  // Care exercises (v0.3): distinct figure icons
+  exArm: I('<circle cx="12" cy="4.5" r="1.8"/><path d="M12 7v7.5M12 14.5l-3 6M12 14.5l3 6M12 9l-4.5 2.5M12 9l7.5-2"/>'),
+  exSquat: I('<circle cx="12" cy="4.5" r="1.8"/><path d="M12 7v5.5M12 9l-4 1.5M12 9l4 1.5M12 12.5l-3.5 2.5 1 5.5M12 12.5l3.5 2.5-1 5.5"/>'),
+  exMarch: I('<circle cx="12" cy="4.5" r="1.8"/><path d="M12 7v6.5M12 9l-3.5 3M12 9l3.5 3M12 13.5l-2.5 7M12 13.5l4 1.5-1 3.5"/>'),
+  share: I('<circle cx="18" cy="5.5" r="2.2"/><circle cx="6" cy="12" r="2.2"/><circle cx="18" cy="18.5" r="2.2"/><path d="M8 11l8-4.5M8 13l8 4.5"/>'),
   close: I('<path d="M6 6l12 12M18 6 6 18"/>'),
 };
 

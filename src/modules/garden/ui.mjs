@@ -18,7 +18,8 @@ export function init(ctx) {
     if (!r.counted) return;
     await ctx.data.put(COL, 'garden', r.garden);
     for (const gr of r.grew) await ctx.bus.emit('garden.plant.grew', gr);
-    if (r.bloomed) await ctx.achievements.recordGarden({ blooms: r.bloomed });
+    const lum = r.grew.filter((gr) => gr.stage === STAGES.length - 1).length;
+    await ctx.achievements.recordGarden({ blooms: r.bloomed, luminous: lum, drops: 1 });
     if (r.grew.length) toast(ctx.t('garden.grewToast', { stage: ctx.t(`garden.stage.${r.grew[0].stage}`) }));
   }).catch(() => {}); return chain; };
   ctx.bus.on('dailycare.updated', (p) => feed(p.field)(p));
@@ -78,9 +79,12 @@ export async function render(main, ctx) {
     h('p', { class: 'note' }, t('garden.total', { n: g.totalDrops })),
     growing ? h('p', {}, t('garden.next', { stage: t(`garden.stage.${Math.min(growing.stage + 1, STAGES.length - 1)}`) })) : null));
 
+  // v0.3 migration: drops collected before drop counting existed
+  const cnt = await ctx.achievements.counters();
+  if ((cnt.garden.drops ?? 0) < g.totalDrops) await ctx.achievements.recordGarden({ drops: g.totalDrops - (cnt.garden.drops ?? 0) });
   const un = new Map((await ctx.achievements.unlocked()).map((a) => [a.id, a]));
-  main.append(card(h('h2', {}, t('home.achievements')),
-    h('div', { class: 'grid3' }, ACHIEVEMENTS.map((a) => h('div', { class: 'plant' },
+  main.append(card(h('div', { class: 'row between' }, h('h2', {}, t('home.achievements')), h('span', { class: 'note' }, t('garden.achCount', { n: un.size, total: ACHIEVEMENTS.length }))),
+    h('div', { class: 'grid3 ach-grid' }, [...ACHIEVEMENTS].sort((a, b) => Number(un.has(b.id)) - Number(un.has(a.id))).map((a) => h('div', { class: 'ach' },
       h('div', { class: `badge${un.has(a.id) ? '' : ' off'}` }, svg(ICONS[a.icon])),
       h('strong', {}, t(`ach.${a.id}.name`)), h('span', {}, un.has(a.id) ? t.date(un.get(a.id).unlockedAt.slice(0, 10)) : t(`ach.${a.id}.how`)))))));
 }

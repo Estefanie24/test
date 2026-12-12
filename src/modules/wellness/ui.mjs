@@ -14,13 +14,20 @@ const ACTIVITIES = [
   { id: 'bp-coach', icon: 'heartPulse', href: null },
 ];
 
-async function dailyCareCard(ctx, { compact = false } = {}) {
+const BACKFILL_DAYS = 60; // earlier days can be logged up to 60 days back (v0.3)
+const daysAgo = (iso, n) => { const d = new Date(`${iso}T12:00:00`); d.setDate(d.getDate() - n); return localDay(d); };
+const localDay = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+async function dailyCareCard(ctx, { compact = false, date: chosen = null } = {}) {
   const { t } = ctx;
-  const date = ctx.today();
+  const today = ctx.today();
+  const date = compact || !chosen ? today : chosen;
   const day = await ctx.dailycare.get(date);
   const glass = ctx.profile.glassMl;
   const box = card();
-  const redraw = async () => box.replaceWith(await dailyCareCard(ctx, { compact }));
+  const redraw = async (d = date) => { box.replaceWith(await dailyCareCard(ctx, { compact, date: d })); if (!compact) document.dispatchEvent(new CustomEvent('kyrosia:dc-changed')); };
+  const picker = compact ? null : h('input', { type: 'date', value: date, max: today, min: daysAgo(today, BACKFILL_DAYS), 'aria-label': t('dc.dayPicker') });
+  picker?.addEventListener('change', () => { const v = picker.value; if (/^\d{4}-\d{2}-\d{2}$/.test(v) && v <= today && v >= daysAgo(today, BACKFILL_DAYS)) redraw(v); });
   const fail = (r) => { if (!r.ok) toast(t(`dc.err.${r.code}`)); return r.ok; };
 
   const addWater = h('button', { class: 'btn primary', 'aria-label': t('dc.addGlassAria', { ml: glass }) }, svg(ICONS.plus), t('dc.glass', { ml: glass }));
@@ -42,7 +49,8 @@ async function dailyCareCard(ctx, { compact = false } = {}) {
   });
 
   box.append(...[ // native append would print null as text: drop empty items
-    h('div', { class: 'row between' }, h('h2', {}, t('dc.title')), compact ? h('a', { href: '#/wellness' }, t('common.open')) : h('span', { class: 'note' }, t.date(date))),
+    h('div', { class: 'row between' }, h('h2', {}, date === today ? t('dc.title') : t('dc.titleDay', { date: t.date(date) })), compact ? h('a', { href: '#/wellness' }, t('common.open')) : picker),
+    !compact ? h('p', { class: 'note' }, date === today ? t('dc.pickHint') : t('dc.pastHint')) : null,
     h('div', { class: 'row between' },
       h('div', {}, svg(ICONS.drop), ' ', h('span', { class: 'stat' }, t.num(day.waterMl), h('small', {}, ' ml'))),
       h('div', { class: 'row' }, undo, addWater)),
@@ -81,12 +89,20 @@ export async function render(main, ctx) {
   const { t } = ctx;
   await offerRouteSteps(main, ctx);
   main.append(pageHeader(t('nav.wellness'), t('wellness.sub')), await dailyCareCard(ctx));
+  const recent = card();
+  const drawRecent = async () => {
   const days = (await ctx.dailycare.list()).slice(-7).reverse();
-  main.append(card(h('h2', {}, t('dc.recent')),
+  recent.replaceChildren(h('h2', {}, t('dc.recent')),
     days.length ? h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, t('common.date')), h('th', {}, t('dc.water')), h('th', {}, t('dc.sleep')), h('th', {}, t('dc.steps')))),
       h('tbody', {}, days.map((d) => h('tr', {}, h('td', {}, t.date(d.date)), h('td', {}, `${t.num(d.waterMl)} ml`), h('td', {}, d.sleepHours ?? '–'), h('td', {}, d.steps === null ? '–' : t.num(d.steps))))))
-      : h('p', { class: 'note' }, t('dc.none'))));
+      : h('p', { class: 'note' }, t('dc.none')));
+  };
+  await drawRecent();
+  main.append(recent);
+  const onChange = () => drawRecent();
+  document.addEventListener('kyrosia:dc-changed', onChange);
   main.append(card(h('h2', {}, t('wellness.more')), h('div', { class: 'grid2' }, ACTIVITIES.map((m) => (m.href
     ? h('a', { class: 'tile', href: m.href, style: { textDecoration: 'none' } }, svg(ICONS[m.icon]), h('strong', {}, t(`wellness.${m.id}`)), h('span', { class: 'note' }, t(`wellness.${m.id}.desc`)))
     : h('div', { class: 'tile locked', 'aria-disabled': 'true' }, svg(ICONS[m.icon]), h('strong', {}, t(`wellness.${m.id}`)), h('span', { class: 'chip' }, t('common.comingSoon'))))))));
+  return () => document.removeEventListener('kyrosia:dc-changed', onChange);
 }

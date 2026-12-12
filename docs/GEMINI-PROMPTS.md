@@ -160,6 +160,94 @@ Same names as the current files, so they replace them automatically.
 **File:** `Nueva carpeta/Collagen Joint Flask.png`
 > [STYLE BLOCK] Fantasy potion: a round pearl-white glass flask with an opal sheen and a silver infinity-knot stopper, with a faint Crystal Blue rim light on every edge so it separates from the background. Centred, full object with margin. Plain solid flat Soft Ivory background (#F2F1E9), no checkerboard, no ground shadow, no text. Square 1:1.
 
+
+## P4: Nutrition foods (v0.3), one image per food
+The app shows a coloured placeholder until each image arrives. Same look as the existing ingredient pictures (avocado toast, eggs, olive oil). Save each file with the **file name** shown, as PNG or WebP.
+
+### 27. Pork
+**File:** `food-pork.png`
+> [STYLE BLOCK] Realistic-illustrated food icon for a wellness app, matching a painterly ingredient set: a small raw pork loin cut with a thin fat edge, on a little wooden board. Fresh, appetising, soft natural light, gentle sparkle accents in Gold (#E9BD65). Centred, full object visible with generous margin. Plain solid flat Soft Ivory background (#F2F1E9), no checkerboard, no plate pattern, no ground shadow, no text, no labels. Square 1:1.
+
+### 28. Fish (salmon)
+**File:** `food-fish.png`
+> [STYLE BLOCK] Realistic-illustrated food icon for a wellness app, matching a painterly ingredient set: a fresh salmon fillet with bright orange flesh and silver skin. Fresh, appetising, soft natural light, gentle sparkle accents in Gold (#E9BD65). Centred, full object visible with generous margin. Plain solid flat Soft Ivory background (#F2F1E9), no checkerboard, no plate pattern, no ground shadow, no text, no labels. Square 1:1.
+
+### 29. Beans
+**File:** `food-beans.png`
+> [STYLE BLOCK] Realistic-illustrated food icon for a wellness app, matching a painterly ingredient set: a small heap of red kidney beans and black beans. Fresh, appetising, soft natural light, gentle sparkle accents in Gold (#E9BD65). Centred, full object visible with generous margin. Plain solid flat Soft Ivory background (#F2F1E9), no checkerboard, no plate pattern, no ground shadow, no text, no labels. Square 1:1.
+
+### 30. Tofu
+**File:** `food-tofu.png`
+> [STYLE BLOCK] Realistic-illustrated food icon for a wellness app, matching a painterly ingredient set: a white block of firm tofu with two cubes cut off. Fresh, appetising, soft natural light, gentle sparkle accents in Gold (#E9BD65). Centred, full object visible with generous margin. Plain solid flat Soft Ivory background (#F2F1E9), no checkerboard, no plate pattern, no ground shadow, no text, no labels. Square 1:1.
+
+### 31. Rice
+**File:** `food-rice.png`
+> [STYLE BLOCK] Realistic-illustrated food icon for a wellness app, matching a painterly ingredient set: a small bowl of steamed white rice. Fresh, appetising, soft natural light, gentle sparkle accents in Gold (#E9BD65). Centred, full object visible with generous margin. Plain solid flat Soft Ivory background (#F2F1E9), no checkerboard, no plate pattern, no ground shadow, no text, no labels. Square 1:1.
+
+### 32. Pasta
+**File:** `food-pasta.png`
+> [STYLE BLOCK] Realistic-illustrated food icon for a wellness app, matching a painterly ingredient set: a small nest of uncooked spaghetti tied loosely, plus a few penne. Fresh, appetising, soft natural light, gentle sparkle accents in Gold (#E9BD65). Centred, full object visible with generous margin. Plain solid flat Soft Ivory background (#F2F1E9), no checkerboard, no plate pattern, no ground shadow, no text, no labels. Square 1:1.
+
+### 33. Bread
+**File:** `food-bread.png`
+> [STYLE BLOCK] Realistic-illustrated food icon for a wellness app, matching a painterly ingredient set: two slices of whole-grain bread with visible seeds. Fresh, appetising, soft natural light, gentle sparkle accents in Gold (#E9BD65). Centred, full object visible with generous margin. Plain solid flat Soft Ivory background (#F2F1E9), no checkerboard, no plate pattern, no ground shadow, no text, no labels. Square 1:1.
+
+### 34. Oats
+**File:** `food-oats.png`
+> [STYLE BLOCK] Realistic-illustrated food icon for a wellness app, matching a painterly ingredient set: a small wooden scoop of rolled oats with a few flakes spilling. Fresh, appetising, soft natural light, gentle sparkle accents in Gold (#E9BD65). Centred, full object visible with generous margin. Plain solid flat Soft Ivory background (#F2F1E9), no checkerboard, no plate pattern, no ground shadow, no text, no labels. Square 1:1.
+
+### 35. Potato
+**File:** `food-potato.png`
+> [STYLE BLOCK] Realistic-illustrated food icon for a wellness app, matching a painterly ingredient set: two golden potatoes, one cut in half. Fresh, appetising, soft natural light, gentle sparkle accents in Gold (#E9BD65). Centred, full object visible with generous margin. Plain solid flat Soft Ivory background (#F2F1E9), no checkerboard, no plate pattern, no ground shadow, no text, no labels. Square 1:1.
+
+### 36. Avocado
+**File:** `food-avocado.png`
+> [STYLE BLOCK] Realistic-illustrated food icon for a wellness app, matching a painterly ingredient set: a whole avocado and a half with the stone. Fresh, appetising, soft natural light, gentle sparkle accents in Gold (#E9BD65). Centred, full object visible with generous margin. Plain solid flat Soft Ivory background (#F2F1E9), no checkerboard, no plate pattern, no ground shadow, no text, no labels. Square 1:1.
+
+### 37. Banana
+**File:** `food-banana.png`
+> [STYLE BLOCK] Realistic-illustrated food icon for a wellness app, matching a painterly ingredient set: a small bunch of three ripe yellow bananas. Fresh, appetising, soft natural light, gentle sparkle accents in Gold (#E9BD65). Centred, full object visible with generous margin. Plain solid flat Soft Ivory background (#F2F1E9), no checkerboard, no plate pattern, no ground shadow, no text, no labels. Square 1:1.
+
+### 38. Orange
+**File:** `food-orange.png`
+> [STYLE BLOCK] Realistic-illustrated food icon for a wellness app, matching a painterly ingredient set: a whole orange and a juicy half slice. Fresh, appetising, soft natural light, gentle sparkle accents in Gold (#E9BD65). Centred, full object visible with generous margin. Plain solid flat Soft Ivory background (#F2F1E9), no checkerboard, no plate pattern, no ground shadow, no text, no labels. Square 1:1.
+
+### 39. Lemon
+**File:** `food-lemon.png`
+> [STYLE BLOCK] Realistic-illustrated food icon for a wellness app, matching a painterly ingredient set: a whole lemon and a half lemon with a leaf. Fresh, appetising, soft natural light, gentle sparkle accents in Gold (#E9BD65). Centred, full object visible with generous margin. Plain solid flat Soft Ivory background (#F2F1E9), no checkerboard, no plate pattern, no ground shadow, no text, no labels. Square 1:1.
+
+### 40. Apple
+**File:** `food-apple.png`
+> [STYLE BLOCK] Realistic-illustrated food icon for a wellness app, matching a painterly ingredient set: a shiny red apple with a green leaf. Fresh, appetising, soft natural light, gentle sparkle accents in Gold (#E9BD65). Centred, full object visible with generous margin. Plain solid flat Soft Ivory background (#F2F1E9), no checkerboard, no plate pattern, no ground shadow, no text, no labels. Square 1:1.
+
+### 41. Carrot
+**File:** `food-carrot.png`
+> [STYLE BLOCK] Realistic-illustrated food icon for a wellness app, matching a painterly ingredient set: three fresh carrots with green tops. Fresh, appetising, soft natural light, gentle sparkle accents in Gold (#E9BD65). Centred, full object visible with generous margin. Plain solid flat Soft Ivory background (#F2F1E9), no checkerboard, no plate pattern, no ground shadow, no text, no labels. Square 1:1.
+
+### 42. Broccoli
+**File:** `food-broccoli.png`
+> [STYLE BLOCK] Realistic-illustrated food icon for a wellness app, matching a painterly ingredient set: a fresh broccoli head with a small floret beside it. Fresh, appetising, soft natural light, gentle sparkle accents in Gold (#E9BD65). Centred, full object visible with generous margin. Plain solid flat Soft Ivory background (#F2F1E9), no checkerboard, no plate pattern, no ground shadow, no text, no labels. Square 1:1.
+
+### 43. Spinach
+**File:** `food-spinach.png`
+> [STYLE BLOCK] Realistic-illustrated food icon for a wellness app, matching a painterly ingredient set: a small bunch of fresh spinach leaves. Fresh, appetising, soft natural light, gentle sparkle accents in Gold (#E9BD65). Centred, full object visible with generous margin. Plain solid flat Soft Ivory background (#F2F1E9), no checkerboard, no plate pattern, no ground shadow, no text, no labels. Square 1:1.
+
+### 44. Tomato
+**File:** `food-tomato.png`
+> [STYLE BLOCK] Realistic-illustrated food icon for a wellness app, matching a painterly ingredient set: two ripe red tomatoes on the vine. Fresh, appetising, soft natural light, gentle sparkle accents in Gold (#E9BD65). Centred, full object visible with generous margin. Plain solid flat Soft Ivory background (#F2F1E9), no checkerboard, no plate pattern, no ground shadow, no text, no labels. Square 1:1.
+
+### 45. Milk
+**File:** `food-milk.png`
+> [STYLE BLOCK] Realistic-illustrated food icon for a wellness app, matching a painterly ingredient set: a small glass bottle of milk next to a filled glass. Fresh, appetising, soft natural light, gentle sparkle accents in Gold (#E9BD65). Centred, full object visible with generous margin. Plain solid flat Soft Ivory background (#F2F1E9), no checkerboard, no plate pattern, no ground shadow, no text, no labels. Square 1:1.
+
+### 46. Yogurt
+**File:** `food-yogurt.png`
+> [STYLE BLOCK] Realistic-illustrated food icon for a wellness app, matching a painterly ingredient set: a small glass jar of plain white yogurt with a spoon. Fresh, appetising, soft natural light, gentle sparkle accents in Gold (#E9BD65). Centred, full object visible with generous margin. Plain solid flat Soft Ivory background (#F2F1E9), no checkerboard, no plate pattern, no ground shadow, no text, no labels. Square 1:1.
+
+### 47. Cheese
+**File:** `food-cheese.png`
+> [STYLE BLOCK] Realistic-illustrated food icon for a wellness app, matching a painterly ingredient set: a wedge of yellow cheese with a few holes and a small cube. Fresh, appetising, soft natural light, gentle sparkle accents in Gold (#E9BD65). Centred, full object visible with generous margin. Plain solid flat Soft Ivory background (#F2F1E9), no checkerboard, no plate pattern, no ground shadow, no text, no labels. Square 1:1.
+
 ---
 
 ## Not from Gemini
@@ -168,4 +256,4 @@ Same names as the current files, so they replace them automatically.
 - **Glow colours (green / yellow / red), weight animation, icons:** done in code.
 
 ## Checklist to send back
-P1: 1, 2, 3, 4, 5 · P2: 6–16 · P3: 17–23 · optional: 24–26. Send them in a folder named `gemini-batch-1` (P1), `gemini-batch-2` (P2), and so on.
+P1: 1, 2, 3, 4, 5 · P2: 6–16 · P3: 17–23 · optional: 24–26 · P4 foods: 27–47. Send them in a folder named `gemini-batch-1` (P1), `gemini-batch-2` (P2), and so on.

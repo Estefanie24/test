@@ -102,19 +102,22 @@
   var origOrientPerm = window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === 'function' ? DeviceOrientationEvent.requestPermission.bind(DeviceOrientationEvent) : null;
   var iosResult = null;
 
-  var pending = {};
+  var pending = {}, lastNo = {}, modalChain = Promise.resolve();
+  /* v0.3: one dialog at a time (queue), and no second ask for the same permission within 5 s of a 'Not now' */
+  function queuedModal(a, b, c) { var r = modalChain.then(function () { return modal(a, b, c); }); modalChain = r.then(function () {}, function () {}); return r; }
   function require(id) {
     if (pending[id]) return pending[id];
+    if (lastNo[id] && Date.now() - lastNo[id] < 5000) return Promise.resolve(false);
     pending[id] = isGranted('core.local.storage').then(function (setup) {
       return langP.then(function (lang) {
         var L = T[lang];
         if (!setup) {
-          return modal(L.setup, L.setupText, [{ label: L.notNow, value: false }, { label: L.open, primary: true, onClick: function () { location.href = ROOT + 'index.html'; return false; } }]);
+          return queuedModal(L.setup, L.setupText, [{ label: L.notNow, value: false }, { label: L.open, primary: true, onClick: function () { location.href = ROOT + 'index.html'; return false; } }]);
         }
         return isGranted(id).then(function (ok) {
           if (ok) return true;
           var tt = L[id] || [id, ''];
-          return modal(tt[0], tt[1] + ' ' + L.settings, [
+          return queuedModal(tt[0], tt[1] + ' ' + L.settings, [
             { label: L.notNow, value: false },
             { label: L.allow, primary: true, onClick: function () {
               if (id === 'motion.sensors' && (origMotionPerm || origOrientPerm)) {
@@ -126,7 +129,7 @@
           ]).then(function (yes) { return yes ? setConsent(id, true).then(function () { return true; }) : false; });
         });
       });
-    }).then(function (v) { delete pending[id]; return v; }, function () { delete pending[id]; return false; });
+    }).then(function (v) { delete pending[id]; if (!v) lastNo[id] = Date.now(); return v; }, function () { delete pending[id]; lastNo[id] = Date.now(); return false; });
     return pending[id];
   }
 

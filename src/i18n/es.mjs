@@ -89,7 +89,6 @@ export default {
   'dc.recent': 'Últimos 7 días', 'dc.none': 'Aún no hay registros.',
   'dc.err.water.invalid': 'Esa cantidad no es válida.', 'dc.err.water.tooMuch': 'Son más de 10 litros en un día. Revisa la cantidad.',
   'dc.err.sleep.invalid': 'Introduce horas entre 0 y 24.', 'dc.err.steps.invalid': 'Introduce un número entero entre 0 y 100.000.',
-  'wellness.sub': 'Agua, sueño y pasos en un solo lugar, y pronto más prácticas.',
   'wellness.more': 'Más prácticas',
   'wellness.motion-lab': 'Motion Lab', 'wellness.rhythm': 'Rhythm of Motion', 'wellness.route-lab': 'Route Lab', 'wellness.crystal-focus': 'Crystal Focus', 'wellness.relaxation': 'Relaxation Sanctuary',
 
@@ -122,7 +121,6 @@ export default {
   'nut.logTitle': 'Registrar una comida', 'nut.slot': 'Comida', 'nut.slot.breakfast': 'Desayuno', 'nut.slot.lunch': 'Almuerzo', 'nut.slot.dinner': 'Cena', 'nut.slot.snack': 'Tentempié',
   'nut.pick': '¿Qué llevaba? (toca para elegir)', 'nut.custom': 'Otros alimentos', 'nut.customPh': 'p. ej. arroz, ensalada', 'nut.customHint': 'Sepáralos con comas, hasta 5.',
   'nut.logMeal': 'Registrar comida', 'nut.logged': 'Comida registrada.', 'nut.recent': 'Comidas recientes', 'nut.noMeals': 'Aún no hay comidas registradas.',
-  'nut.noJudgement': 'Sin calorías, sin puntuaciones, sin alimentos buenos o malos. Solo un registro para ti.',
   'nut.ing.avocado-toast': 'Tostada de aguacate', 'nut.ing.chicken-breast': 'Pollo', 'nut.ing.olive-oil': 'Aceite de oliva', 'nut.ing.nuts': 'Frutos secos', 'nut.ing.eggs': 'Huevos', 'nut.ing.chicory-root': 'Raíz de achicoria',
   'nut.err.date.invalid': 'Elige una fecha válida.', 'nut.err.date.future': 'La fecha no puede ser futura.', 'nut.err.slot.invalid': 'Elige una comida.',
   'nut.err.ingredient.invalid': 'Elige alimentos del estante.', 'nut.err.custom.tooMany': 'Hasta 5 alimentos más.', 'nut.err.custom.tooLong': 'Cada nombre puede tener hasta 40 caracteres.',
@@ -135,7 +133,6 @@ export default {
   'nut.motionDenied': 'No se permitió el acceso al movimiento. Tocar funciona igual de bien.', 'nut.motionUnavailable': 'Los sensores de movimiento no están disponibles aquí. Tocar funciona igual de bien.',
   'nut.motionOn': 'Mueve el teléfono en círculos suaves.',
   'nut.newPotion': '¡Una poción nueva para tu colección!', 'nut.againPotion': '¡La has vuelto a preparar!', 'nut.brewAgain': 'Preparar otra',
-  'nut.collectibleNote': 'Las pociones son arte de fantasía coleccionable. No son suplementos y no afirman nada sobre la salud.',
   'nut.collectionTitle': 'Colección: {n} de {total}', 'nut.undiscovered': 'Aún sin preparar',
   'nut.potion.ruby-heart': 'Tónico Corazón de Rubí', 'nut.potion.moonlit': 'Poción de Luz de Luna', 'nut.potion.starlit': 'Frasco Estelar', 'nut.potion.pearl': 'Frasco de Perla',
   'nut.potion.lavender-bloom': 'Infusión Flor de Lavanda', 'nut.potion.crystal-spring': 'Frasco Manantial de Cristal', 'nut.potion.sunburst': 'Frasco de Sol', 'nut.potion.rootwood': 'Tónico de Raíz',

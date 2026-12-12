@@ -6,6 +6,19 @@ Kyrosia is a local-first installable web app (PWA). It has five tabs (Home, Well
 - Data stays in the browser on the device and is **not encrypted at rest** in this version.
 - It is a general wellness app, not a medical device. Safety, consent and exercise content are **drafts for professional review**.
 
+## New in v0.3.0 (from the user's computer and phone tests, 12 Dec 2026)
+- **Fixed:** achievement icons covering the text (Garden); duplicate disclaimer after brewing; brewed potions now first in the collection; Route Lab return button moved into its menu (it covered the GPS status); Nutrition Quest cleaned (no "[cite]" markers, no old branding, no coordinates on screen, return button no longer over the card).
+- **Wellness:** log earlier days (up to 60 days back). Subtitle updated.
+- **Nutrition:** portion per food with 11 units; 21 more foods in groups; food notes with each potion (draft, see docs/NUTRITION-SOURCES.md); new note "No calories, no scores. Just a record for you or if you want to share with a professional".
+- **Care:** the same note under Recent sessions; a hint to tick "I have read this"; a different icon for each exercise.
+- **Garden:** 16 more achievements (28 in total, still no streaks); unlocked ones first.
+- **Credits:** author Estefanie Piedrasanta.
+- **Argyria pages:** Nutrition Quest without the gyroscope step and with 30 trivia questions; Rhythm of Motion pause/resume (and mouse or arrow keys on a computer); Crystal Focus sounds inside the Pulse card; Relaxation Sanctuary 5 new synthesized sounds and more sparkles (also a trail while dragging).
+- **Extra games on a computer:** Aether Cauldron and 3D Billiards Lab show computer controls and accept more keys.
+- **Shared model:** permission dialogs one at a time; "Not now" is not asked again straight away.
+- Page changes are in `tools/patch-legacy-v03.py` (run after `tools/patch-legacy.py`).
+- **Still needed for the Care camera:** the pose model file (see "Run on a phone").
+
 ## New in v0.2.0
 - **Argyria modules inside Kyrosia:** Relaxation Sanctuary, Crystal Focus, Rhythm of Motion, Route Lab (Wellness tab); Nutrition Quest Explorer (Nutrition tab); Motion Lab (Profile & Settings).
 - **Extra games:** Aether Cauldron, 3D Billiards Lab, Zone Runner (from Home → Extra games).

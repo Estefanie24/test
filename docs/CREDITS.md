@@ -1,6 +1,8 @@
 # Credits and attributions (kept in sync with the in-app Credits page)
 Academic project: class use only, not a medical device, not for sale.
 
+**Author:** Estefanie Piedrasanta (shown on the Credits page).
+
 | Item | Attribution | Where shown |
 |---|---|---|
 | Images and music (Argyria, Game Lab, Kyrosia potions and ingredients) | Generated with Gemini (Google) by the author | Credits page |

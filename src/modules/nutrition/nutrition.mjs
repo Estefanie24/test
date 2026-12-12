@@ -1,16 +1,49 @@
 // Nutrition Quest core (Role 03). Meal journal + collectible "brewing".
-// Rules: no calories, no scores, no good/bad food labels, no health claims. Potions are fantasy
+// Rules: no calories, no scores, no good/bad food labels, no health claims (nutrient notes only say
+// what a food is a source of). Potions are fantasy
 // collectibles; their display names are deliberately neutral (see DECISIONS: DR-03-002) even though
 // the source art files carry functional names. Every brew succeeds; there is no failure state.
 
+// Foods for the journal and the brew. `art` = Gemini image; null => placeholder `emoji` (or the initial)
+// until the image exists (prompts in docs/GEMINI-PROMPTS.md). `group` orders the shelf.
+// `nutrients` = what the food is a source of (macro + micro). Text in nut.fact.<id>.
+// DRAFT nutrition content for professional review. Sources: USDA FoodData Central; NIH Office of
+// Dietary Supplements fact sheets (see docs/NUTRITION-SOURCES.md). Describes nutrients, never health effects.
+export const FOOD_GROUPS = Object.freeze(['protein', 'carb', 'fat', 'produce', 'dairy']);
+const F = (id, group, nutrients, art = null, emoji = null) => Object.freeze({ id, group, nutrients, art, emoji });
 export const INGREDIENTS = Object.freeze([
-  { id: 'avocado-toast', art: 'assets/art/ingredients/avocado-toast.webp', tags: ['green', 'grain'] },
-  { id: 'chicken-breast', art: 'assets/art/ingredients/chicken-breast.webp', tags: ['protein'] },
-  { id: 'olive-oil', art: 'assets/art/ingredients/extra-virgin-olive-oil.webp', tags: ['green', 'gold'] },
-  { id: 'nuts', art: 'assets/art/ingredients/magnesium-rich-nuts-almonds.webp', tags: ['crunch', 'gold'] },
-  { id: 'eggs', art: 'assets/art/ingredients/organic-eggs.webp', tags: ['protein', 'gold'] },
-  { id: 'chicory-root', art: 'assets/art/ingredients/prebiotic-root-chicory.webp', tags: ['root', 'green'] },
+  F('chicken-breast', 'protein', ['protein', 'niacin'], 'assets/art/ingredients/chicken-breast.webp'),
+  F('eggs', 'protein', ['protein', 'vitB12', 'choline'], 'assets/art/ingredients/organic-eggs.webp'),
+  F('pork', 'protein', ['protein', 'thiamine'], null, '🥩'),
+  F('fish', 'protein', ['protein', 'omega3', 'vitD'], null, '🐟'),
+  F('beans', 'protein', ['protein', 'fibre', 'folate'], null, '🫘'),
+  F('tofu', 'protein', ['protein', 'calcium'], null, '⬜'),
+  F('rice', 'carb', ['carb'], null, '🍚'),
+  F('pasta', 'carb', ['carb'], null, '🍝'),
+  F('bread', 'carb', ['carb', 'fibre'], null, '🍞'),
+  F('oats', 'carb', ['carb', 'fibre'], null, '🥣'),
+  F('potato', 'carb', ['carb', 'potassium', 'vitC'], null, '🥔'),
+  F('avocado-toast', 'carb', ['carb', 'fat', 'fibre'], 'assets/art/ingredients/avocado-toast.webp'),
+  F('olive-oil', 'fat', ['fat', 'vitE'], 'assets/art/ingredients/extra-virgin-olive-oil.webp'),
+  F('nuts', 'fat', ['fat', 'protein', 'fibre', 'vitE', 'magnesium'], 'assets/art/ingredients/magnesium-rich-nuts-almonds.webp'),
+  F('avocado', 'fat', ['fat', 'fibre', 'potassium'], null, '🥑'),
+  F('banana', 'produce', ['carb', 'potassium'], null, '🍌'),
+  F('orange', 'produce', ['vitC'], null, '🍊'),
+  F('lemon', 'produce', ['vitC'], null, '🍋'),
+  F('apple', 'produce', ['carb', 'fibre'], null, '🍎'),
+  F('carrot', 'produce', ['vitA'], null, '🥕'),
+  F('broccoli', 'produce', ['vitC', 'vitK', 'fibre'], null, '🥦'),
+  F('spinach', 'produce', ['vitK', 'folate', 'vitA'], null, '🥬'),
+  F('tomato', 'produce', ['vitC', 'potassium'], null, '🍅'),
+  F('chicory-root', 'produce', ['fibre'], 'assets/art/ingredients/prebiotic-root-chicory.webp'),
+  F('milk', 'dairy', ['protein', 'calcium'], null, '🥛'),
+  F('yogurt', 'dairy', ['protein', 'calcium'], null, '🫙'),
+  F('cheese', 'dairy', ['protein', 'fat', 'calcium'], null, '🧀'),
 ]);
+
+// Portion per food (v0.3). Amount is optional; when given it needs a unit.
+export const PORTION_UNITS = Object.freeze(['cup', 'tbsp', 'tsp', 'g', 'ml', 'oz', 'piece', 'slice', 'handful', 'glass', 'serving']);
+export const PORTION_MAX = 5000;
 
 // art null => code-drawn placeholder flask (source image failed clean-up; regeneration requested)
 export const POTIONS = Object.freeze([
@@ -46,8 +79,17 @@ export function validateMeal(input, { today }) {
   if (!ids.length && !custom.length) errors.push({ field: 'ingredientIds', code: 'meal.empty' });
   const note = typeof input?.note === 'string' ? input.note.trim() : '';
   if (note.length > LIMITS.noteMax) errors.push({ field: 'note', code: 'note.tooLong' });
+  // portions: { '<ingredientId>' | 'custom:<name>': { amount, unit } }, only for chosen foods
+  const portions = {};
+  const keys = new Set([...ids, ...custom.map((c) => `custom:${c}`)]);
+  for (const [k, v] of Object.entries(input?.portions ?? {})) {
+    if (!keys.has(k) || v == null || v.amount === '' || v.amount == null) continue;
+    const amount = Number(v.amount);
+    if (!Number.isFinite(amount) || amount <= 0 || amount > PORTION_MAX || !PORTION_UNITS.includes(v.unit)) { errors.push({ field: 'portions', code: 'portion.invalid' }); continue; }
+    portions[k] = { amount: Math.round(amount * 100) / 100, unit: v.unit };
+  }
   if (errors.length) return { ok: false, errors };
-  return { ok: true, record: { date, slot: input.slot, ingredientIds: ids, custom, note } };
+  return { ok: true, record: { date, slot: input.slot, ingredientIds: ids, custom, note, portions } };
 }
 
 const hash = (s) => { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
@@ -74,4 +116,13 @@ export function createStirrer({ target = 100 } = {}) {
     progress() { return Math.min(1, energy / target); },
     done() { return energy >= target; },
   };
+}
+
+// Nutrient notes for the chosen foods (shown with the potion). Returns fact keys, no duplicates.
+export const factKeys = (ingredientIds) => [...new Set(ingredientIds)].filter((id) => INGREDIENTS.some((x) => x.id === id)).map((id) => `nut.fact.${id}`);
+
+// Which nutrient groups a set of foods covers (used by the brew note and the future Brew redesign).
+export function coverage(ingredientIds) {
+  const n = new Set(ingredientIds.flatMap((id) => INGREDIENTS.find((x) => x.id === id)?.nutrients ?? []));
+  return { protein: n.has('protein'), carb: n.has('carb'), fat: n.has('fat'), micro: [...n].filter((x) => !['protein', 'carb', 'fat', 'fibre'].includes(x)) };
 }

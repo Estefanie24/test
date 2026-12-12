@@ -21,7 +21,7 @@ import * as extras from './modules/extras/ui.mjs';
 import * as credits from './modules/credits/ui.mjs';
 import { INBOX_KINDS } from './core/contracts.mjs';
 
-export const APP_VERSION = '0.2.2';
+export const APP_VERSION = '0.3.0';
 
 const TABS = [
   { route: 'home', icon: 'home', mod: home },

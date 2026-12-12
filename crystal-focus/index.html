@@ -25,7 +25,6 @@
     <nav class="mode-selector">
       <button class="nav-btn active" data-tab="breath">Pulse</button>
       <button class="nav-btn" data-tab="memory">Grid</button>
-      <button class="nav-btn" data-tab="ambient">Chime</button>
     </nav>
 
     <main class="content-area">
@@ -41,6 +40,15 @@
           <p id="breath-instruction" class="instruction">Tap and hold as long as necessary to anchor your attention.</p>
           <div class="stats-row">
             <span>Mindful Focus Score: <strong id="focus-score">0</strong></span>
+          </div>
+          <p class="sub-instruction" style="margin-top:14px">Sound while you hold (optional): tap to turn on or off.</p>
+          <div class="ambient-controls">
+            <button id="toggle-drone" class="ambient-btn">
+              <span class="icon">✨</span> 432Hz Cosmic Sound
+            </button>
+            <button id="toggle-chimes" class="ambient-btn">
+              <span class="icon">🎐</span> Wind Chimes
+            </button>
           </div>
         </div>
       </section>
@@ -63,25 +71,10 @@
         </div>
       </section>
 
-      <!-- Mode 3: Ambient Resonance & Relaxation -->
-      <section id="ambient-mode" class="mode-section">
-        <div class="glass-card">
-          <h3>Ambient Resonance</h3>
-          <p class="instruction">Calm soundscapes for focused meditation</p>
-          <div class="ambient-controls">
-            <button id="toggle-drone" class="ambient-btn">
-              <span class="icon">✨</span> 432Hz Cosmic Sound
-            </button>
-            <button id="toggle-chimes" class="ambient-btn">
-              <span class="icon">🎐</span> Wind Chimes
-            </button>
-          </div>
-        </div>
-      </section>
     </main>
 
     <footer class="app-footer">
-      <p>Argyria Midterm Project • Cognitive Wellness Experience</p>
+      <p>Kyrosia • Cognitive Wellness Experience</p>
     </footer>
   </div>
 

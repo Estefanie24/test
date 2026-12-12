@@ -13,6 +13,7 @@ export const STAGE_AT = Object.freeze([0, 1, 3, 6, 10]);
 export const STAGES = Object.freeze(['seed', 'sprout', 'bud', 'bloom', 'luminous']);
 export const BLOOM_STAGE = 3;
 export const MAX_PLOTS = 12;
+export const LOG_DAYS = 400; // days kept in the per-day log (enough to block double counting)
 
 export const initialGarden = () => ({ id: 'garden', plants: [], today: { date: null, kinds: [] }, totalDrops: 0, seq: 0 });
 
@@ -36,9 +37,16 @@ export function plantSeed(g, species) {
 // Returns { garden, counted, grew: [{plantId, stage}], bloomed: n }.
 export function receiveCare(g, kind, date) {
   if (!CARE_ACTIONS.includes(kind)) return { garden: g, counted: false, grew: [], bloomed: 0 };
-  const today = g.today.date === date ? g.today : { date, kinds: [] };
-  if (today.kinds.includes(kind)) return { garden: g, counted: false, grew: [], bloomed: 0 };
-  const garden = { ...g, today: { date, kinds: [...today.kinds, kind] }, totalDrops: g.totalDrops + 1, plants: g.plants.map((p) => ({ ...p })) };
+  // Per-day log so earlier days can be logged too (v0.3). `today` stays the most recent day.
+  const logged = { ...(g.logged ?? {}) };
+  if (g.today?.date && !logged[g.today.date]) logged[g.today.date] = g.today.kinds;
+  const kinds = logged[date] ?? [];
+  if (kinds.includes(kind)) return { garden: g, counted: false, grew: [], bloomed: 0 };
+  logged[date] = [...kinds, kind];
+  const dates = Object.keys(logged).sort();
+  for (const d of dates.slice(0, Math.max(0, dates.length - LOG_DAYS))) delete logged[d];
+  const newest = !g.today?.date || date >= g.today.date;
+  const garden = { ...g, logged, today: newest ? { date, kinds: logged[date] } : g.today, totalDrops: g.totalDrops + 1, plants: g.plants.map((p) => ({ ...p })) };
   const target = growingPlant(garden);
   const grew = [];
   let bloomed = 0;
@@ -51,6 +59,6 @@ export function receiveCare(g, kind, date) {
       grew.push({ plantId: target.id, stage: s });
     }
   }
-  // With no growing plant the drop is still kept in totalDrops ("stored sunlight"); nothing is lost.
+// With no growing plant the drop is still kept in totalDrops ("stored sunlight"); nothing is lost.
   return { garden, counted: true, grew, bloomed };
 }

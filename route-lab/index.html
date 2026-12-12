@@ -127,11 +127,12 @@
   
     /* Argyria midterm excludes Maze Worlds and Maze Quest. Keep the Route Lab telemetry/map intact. */
     #mazeWorldsCard, .panel > .maze-card { display:none !important; }
+    .main-menu { padding:10px !important; }
+    a.menu-btn.ky-home { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; text-decoration:none; font-weight:700; }
     .argyria-home{position:fixed;z-index:1200;top:calc(12px + env(safe-area-inset-top));right:12px;padding:8px 12px;border-radius:999px;border:1px solid #a7f3c588;background:rgba(16,35,31,.96);color:#fff;text-decoration:none;font-size:12px;font-weight:800;box-shadow:0 4px 16px #10231f55}
 </style>
 </head>
 <body data-view="map">
-  <a class="argyria-home" href="../index.html#/wellness">✦ Kyrosia</a>
   <div id="map" aria-label="Map showing your live GPS location"></div>
   <header class="topbar">
     <div class="brand">
@@ -143,6 +144,7 @@
   <nav class="main-menu" aria-label="Main menu">
     <button class="menu-btn active" type="button" data-view-target="map" aria-pressed="true"><span>🗺️</span>Map / Home</button>
     <button class="menu-btn" type="button" data-view-target="telemetry" aria-pressed="false"><span>📡</span>Motion Data</button>
+    <a class="menu-btn ky-home" href="../index.html#/wellness"><span>✦</span>Kyrosia</a>
   </nav>
   <div class="map-hint">Map view · choose a mode above</div>
   <main class="panel">

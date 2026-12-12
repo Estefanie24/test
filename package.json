@@ -1,6 +1,6 @@
 {
   "name": "kyrosia",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "description": "Kyrosia MVP - local-first wellness PWA (no build step, no runtime dependencies)",

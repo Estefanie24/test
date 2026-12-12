@@ -3,10 +3,23 @@
 // otherwise stirring works with taps. Sensor values are used live and never stored.
 import { h, svg, card, toast, field, select, pageHeader } from '../../core/ui.mjs';
 import { flaskSVG } from '../../core/art.mjs';
-import { INGREDIENTS, POTIONS, MEAL_SLOTS, BREW_SIZE, validateMeal, brewResult, createStirrer } from './nutrition.mjs';
+import { INGREDIENTS, POTIONS, MEAL_SLOTS, BREW_SIZE, FOOD_GROUPS, PORTION_UNITS, validateMeal, brewResult, createStirrer, factKeys } from './nutrition.mjs';
 
 const MEALS = 'kyrosia.nutrition.meals';
 const BREWS = 'kyrosia.nutrition.brews';
+// Food picture: Gemini art when it exists, otherwise a soft placeholder (emoji or initial).
+const foodArt = (ing, t) => (ing.art ? h('img', { src: ing.art, alt: '' })
+  : h('span', { class: `food-ph g-${ing.group}`, 'aria-hidden': 'true' }, ing.emoji ?? t(`nut.ing.${ing.id}`).slice(0, 1)));
+// Shelf grouped by food group. onPick(ing, button) handles selection.
+const shelfOf = (t, onPick) => h('div', {}, FOOD_GROUPS.map((g) => h('section', { class: 'food-group' },
+  h('h3', { class: 'food-group-title' }, t(`nut.group.${g}`)),
+  h('div', { class: 'grid3' }, INGREDIENTS.filter((x) => x.group === g).map((ing) => {
+    const b = h('button', { class: 'tile', 'aria-pressed': 'false' }, foodArt(ing, t), t(`nut.ing.${ing.id}`));
+    b.addEventListener('click', () => onPick(ing, b));
+    return b;
+  })))));
+const fmtAmount = (n) => ({ 0.25: '¼', 0.5: '½', 0.75: '¾', 1.5: '1½' }[n] ?? String(n));
+export const portionText = (t, p) => (p ? ` (${fmtAmount(p.amount)} ${t(`nut.unit.${p.unit}.${p.amount === 1 || p.amount < 1 ? 'one' : 'other'}`)})` : '');
 const potionArt = (p, cls = '') => (p.art ? h('img', { src: p.art, alt: '', class: cls, loading: 'lazy' }) : svg(flaskSVG(p.hue), cls));
 
 export async function render(main, ctx) {
@@ -29,14 +42,30 @@ async function renderJournal(main, ctx) {
   const custom = h('input', { type: 'text', maxlength: '200', placeholder: t('nut.customPh') });
   const note = h('textarea', { maxlength: '300' });
   const errBox = h('p', { class: 'field-error', role: 'alert' });
-  const shelf = h('div', { class: 'grid3' }, INGREDIENTS.map((ing) => {
-    const b = h('button', { class: 'tile', 'aria-pressed': 'false' }, h('img', { src: ing.art, alt: '' }), t(`nut.ing.${ing.id}`));
-    b.addEventListener('click', () => { chosen.has(ing.id) ? chosen.delete(ing.id) : chosen.add(ing.id); b.setAttribute('aria-pressed', String(chosen.has(ing.id))); });
-    return b;
-  }));
+  const portions = new Map(); // key -> { amount, unit } (kept while the food stays chosen)
+  const portionBox = h('div', { class: 'portions' });
+  const customList = () => custom.value.split(',').map((x) => x.trim()).filter(Boolean);
+  const drawPortions = () => {
+    const keys = [...[...chosen].map((id) => [id, t(`nut.ing.${id}`)]), ...customList().map((c) => [`custom:${c}`, c])];
+    if (!keys.length) { portionBox.replaceChildren(); return; }
+    portionBox.replaceChildren(h('p', { style: { fontWeight: 600, margin: '.8rem 0 .3rem' } }, t('nut.portionTitle')), h('p', { class: 'note' }, t('nut.portionHint')),
+      ...keys.map(([k, label]) => {
+        const cur = portions.get(k) ?? { amount: '', unit: 'cup' };
+        const amt = h('input', { type: 'number', inputmode: 'decimal', min: '0.25', max: '5000', step: '0.25', value: cur.amount, placeholder: '1', 'aria-label': `${t('nut.portionAmount')}: ${label}`, class: 'portion-amt' });
+        const unit = select(PORTION_UNITS.map((u) => [u, t(`nut.unit.${u}.label`)]), cur.unit);
+        unit.setAttribute('aria-label', `${t('nut.portionUnit')}: ${label}`);
+        const sync = () => portions.set(k, { amount: amt.value === '' ? '' : Number(amt.value.replace(',', '.')), unit: unit.value });
+        amt.addEventListener('input', sync); unit.addEventListener('change', sync);
+        return h('div', { class: 'portion-row' }, h('span', { class: 'portion-name' }, label), amt, unit);
+      }));
+  };
+  const shelf = shelfOf(t, (ing, b) => { chosen.has(ing.id) ? chosen.delete(ing.id) : chosen.add(ing.id); b.setAttribute('aria-pressed', String(chosen.has(ing.id))); drawPortions(); });
+  // redraw while typing (debounced), not on blur, so tapping a portion field right after typing keeps the focus
+  let customT = 0;
+  custom.addEventListener('input', () => { clearTimeout(customT); customT = setTimeout(drawPortions, 400); });
   const save = h('button', { class: 'btn primary' }, t('nut.logMeal'));
   save.addEventListener('click', async () => {
-    const v = validateMeal({ date: date.value, slot: slot.value, ingredientIds: [...chosen], custom: custom.value.split(',').map((s) => s.trim()).filter(Boolean), note: note.value }, { today: ctx.today() });
+    const v = validateMeal({ date: date.value, slot: slot.value, ingredientIds: [...chosen], custom: custom.value.split(',').map((s) => s.trim()).filter(Boolean), note: note.value, portions: Object.fromEntries(portions) }, { today: ctx.today() });
     if (!v.ok) { errBox.textContent = v.errors.map((e) => t(`nut.err.${e.code}`)).join(' '); return; }
     errBox.textContent = '';
     const id = crypto.randomUUID();
@@ -49,6 +78,7 @@ async function renderJournal(main, ctx) {
     h('div', { class: 'row' }, h('div', { style: { flex: 1 } }, field(t('common.date'), date)), h('div', { style: { flex: 1 } }, field(t('nut.slot'), slot))),
     h('p', { style: { fontWeight: 600 } }, t('nut.pick')), shelf,
     h('div', { style: { marginTop: '.8rem' } }, field(t('nut.custom'), custom, { hint: t('nut.customHint') })),
+    portionBox,
     field(t('common.note'), note), errBox, h('div', { class: 'row end' }, save),
     h('p', { class: 'note' }, t('nut.noJudgement'))));
 
@@ -57,7 +87,7 @@ async function renderJournal(main, ctx) {
     const del = h('button', { class: 'btn ghost', 'aria-label': t('common.delete') }, t('common.delete'));
     del.addEventListener('click', async () => { await ctx.data.delete(MEALS, m.id); toast(t('common.deleted')); ctx.rerender(); });
     return h('li', { class: 'row between' }, h('div', {}, h('strong', {}, `${t.date(m.date)} · ${t(`nut.slot.${m.slot}`)}`),
-      h('p', { class: 'note' }, [...m.ingredientIds.map((i) => t(`nut.ing.${i}`)), ...m.custom].join(', ')), m.note ? h('p', { class: 'note' }, m.note) : null), del);
+      h('p', { class: 'note' }, [...m.ingredientIds.map((i) => t(`nut.ing.${i}`) + portionText(t, m.portions?.[i])), ...m.custom.map((c) => c + portionText(t, m.portions?.[`custom:${c}`]))].join(', ')), m.note ? h('p', { class: 'note' }, m.note) : null), del);
   })) : h('p', { class: 'note' }, t('nut.noMeals'))));
 }
 
@@ -67,15 +97,11 @@ async function renderBrew(main, ctx) {
   const counter = h('p', { class: 'note', 'aria-live': 'polite' });
   const start = h('button', { class: 'btn gold', disabled: true }, t('nut.startBrew'));
   const upd = () => { counter.textContent = t('nut.chosen', { n: chosen.length, max: BREW_SIZE }); start.disabled = chosen.length !== BREW_SIZE; };
-  const shelf = h('div', { class: 'grid3' }, INGREDIENTS.map((ing) => {
-    const b = h('button', { class: 'tile', 'aria-pressed': 'false' }, h('img', { src: ing.art, alt: '' }), t(`nut.ing.${ing.id}`));
-    b.addEventListener('click', () => {
-      const i = chosen.indexOf(ing.id);
-      if (i >= 0) chosen.splice(i, 1); else if (chosen.length < BREW_SIZE) chosen.push(ing.id); else { toast(t('nut.maxChosen', { max: BREW_SIZE })); return; }
-      b.setAttribute('aria-pressed', String(chosen.includes(ing.id))); upd();
-    });
-    return b;
-  }));
+  const shelf = shelfOf(t, (ing, b) => {
+    const i = chosen.indexOf(ing.id);
+    if (i >= 0) chosen.splice(i, 1); else if (chosen.length < BREW_SIZE) chosen.push(ing.id); else { toast(t('nut.maxChosen', { max: BREW_SIZE })); return; }
+    b.setAttribute('aria-pressed', String(chosen.includes(ing.id))); upd();
+  });
   upd();
   const box = card(h('h2', {}, t('nut.brewTitle')), h('p', {}, t('nut.brewIntro')), shelf, counter, h('div', { class: 'row end' }, start));
   main.append(box, h('p', { class: 'note' }, t('nut.collectibleNote')));
@@ -127,7 +153,9 @@ async function reveal(box, ctx, ingredients) {
   await ctx.bus.emit('nutrition.brew.completed', { id, potionId: potion.id, date });
   box.replaceChildren(h('div', { class: 'potion-card sparkle' },
     h('h2', {}, isNew ? t('nut.newPotion') : t('nut.againPotion')), potionArt(potion),
-    h('h3', {}, t(`nut.potion.${potion.id}`)), h('p', { class: 'note' }, t('nut.collectibleNote')),
+    h('h3', {}, t(`nut.potion.${potion.id}`)),
+    h('div', { class: 'facts' }, h('p', { style: { fontWeight: 600, margin: '.4rem 0 .2rem' } }, t('nut.factsTitle')),
+      h('ul', {}, factKeys(ingredients).map((k) => h('li', {}, t(k))))),
     h('div', { class: 'row', style: { justifyContent: 'center' } },
       h('a', { class: 'btn', href: '#/nutrition?v=collection' }, t('nut.tab.collection')), h('button', { class: 'btn primary', onclick: () => ctx.rerender() }, t('nut.brewAgain')))));
 }
@@ -136,7 +164,7 @@ async function renderCollection(main, ctx) {
   const { t } = ctx;
   const have = new Set((await ctx.data.list(BREWS)).map((b) => b.potionId));
   main.append(card(h('h2', {}, t('nut.collectionTitle', { n: have.size, total: POTIONS.length })),
-    h('div', { class: 'grid3' }, POTIONS.map((p) => h('div', { class: `tile${have.has(p.id) ? '' : ' locked'}` },
+    h('div', { class: 'grid3' }, [...POTIONS].sort((a, b) => Number(have.has(b.id)) - Number(have.has(a.id))).map((p) => h('div', { class: `tile${have.has(p.id) ? '' : ' locked'}` },
       have.has(p.id) ? potionArt(p) : svg(flaskSVG('#B9BFD0')),
       h('span', {}, have.has(p.id) ? t(`nut.potion.${p.id}`) : t('nut.undiscovered'))))),
     h('p', { class: 'note' }, t('nut.collectibleNote'))));

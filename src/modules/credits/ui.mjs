@@ -2,6 +2,7 @@
 // Every attribution the project needs is listed here (see docs/CREDITS.md for the same list).
 import { h, card, pageHeader } from '../../core/ui.mjs';
 
+const AUTHOR = 'Estefanie Piedrasanta'; // proper noun, not translated
 // Names, licences and URLs are proper nouns/identifiers: kept as data, not translated.
 const SOFTWARE = [
   ['MediaPipe Tasks Vision', 'Google · Apache-2.0', 'https://github.com/google-ai-edge/mediapipe'],
@@ -23,6 +24,7 @@ export async function render(main, ctx) {
   const { t } = ctx;
   main.append(pageHeader(t('credits.title'), t('credits.sub')));
   main.append(h('div', { class: 'banner' }, t('credits.academic')));
+  main.append(card(h('h2', {}, t('credits.author')), h('p', { class: 'stat', style: { fontSize: '1.3rem' } }, AUTHOR), h('p', { class: 'note' }, t('credits.authorText'))));
   main.append(card(h('h2', {}, t('credits.art')), h('p', {}, t('credits.artText'))));
   main.append(card(h('h2', {}, t('credits.software')), linkList(SOFTWARE)));
   main.append(card(h('h2', {}, t('credits.maps')), linkList(MAPS)));

@@ -342,3 +342,51 @@ test('garden: Argyria activities grow the garden like other care actions', () =>
   for (const k of ['relax', 'mind', 'move']) { const r = G.receiveCare(g, k, '2026-12-01'); assert.equal(r.counted, true); g = r.garden; }
   assert.equal(G.receiveCare(g, 'relax', '2026-12-01').counted, false);
 });
+
+// ---------- v0.3 ----------
+test('v0.3 garden: an earlier day counts once and does not replace today', () => {
+  let g = G.initialGarden();
+  g = G.receiveCare(g, 'water', '2026-12-12').garden;
+  const past = G.receiveCare(g, 'water', '2026-12-10');
+  assert.equal(past.counted, true); g = past.garden;
+  assert.equal(g.today.date, '2026-12-12');
+  assert.equal(G.receiveCare(g, 'water', '2026-12-10').counted, false);
+  assert.equal(G.receiveCare(g, 'water', '2026-12-12').counted, false);
+  // old gardens (no per-day log yet) keep their today
+  const old = { ...G.initialGarden(), today: { date: '2026-12-01', kinds: ['sleep'] } };
+  assert.equal(G.receiveCare(old, 'sleep', '2026-12-01').counted, false);
+});
+
+test('v0.3 achievements: distinct care days in any order, new achievements unlock', async () => {
+  const s = await services();
+  await s.achievements.recordAction('water', '2026-12-12');
+  await s.achievements.recordAction('water', '2026-12-10');
+  await s.achievements.recordAction('sleep', '2026-12-10');
+  const c = await s.achievements.counters();
+  assert.equal(c.careDays, 2);
+  await s.achievements.recordAction('relax', '2026-12-12');
+  await s.achievements.recordGarden({ drops: 50 });
+  const ids = (await s.achievements.unlocked()).map((a) => a.id);
+  assert.ok(ids.includes('first-calm') && ids.includes('drops-50'));
+  assert.equal(new Set(ACHIEVEMENTS.map((a) => a.id)).size, ACHIEVEMENTS.length);
+  for (const a of ACHIEVEMENTS) { assert.ok(en[`ach.${a.id}.name`] && en[`ach.${a.id}.how`], a.id); }
+});
+
+test('v0.3 nutrition: portions per food, nutrient notes, coverage', () => {
+  const ok = N.validateMeal({ date: '2026-12-01', slot: 'lunch', ingredientIds: ['eggs', 'rice'], custom: ['salad'],
+    portions: { eggs: { amount: 2, unit: 'piece' }, 'custom:salad': { amount: 0.5, unit: 'cup' }, rice: { amount: '', unit: 'cup' }, nuts: { amount: 1, unit: 'cup' } } }, { today: '2026-12-02' });
+  assert.equal(ok.ok, true);
+  assert.deepEqual(ok.record.portions, { eggs: { amount: 2, unit: 'piece' }, 'custom:salad': { amount: 0.5, unit: 'cup' } });
+  const bad = N.validateMeal({ date: '2026-12-01', slot: 'lunch', ingredientIds: ['eggs'], portions: { eggs: { amount: -1, unit: 'cup' } } }, { today: '2026-12-02' });
+  assert.equal(bad.errors[0].code, 'portion.invalid');
+  assert.equal(N.validateMeal({ date: '2026-12-01', slot: 'lunch', ingredientIds: ['eggs'], portions: { eggs: { amount: 1, unit: 'bucket' } } }, { today: '2026-12-02' }).ok, false);
+  for (const f of N.INGREDIENTS) {
+    assert.ok(en[`nut.ing.${f.id}`] && en[`nut.fact.${f.id}`], f.id);
+    assert.ok(N.FOOD_GROUPS.includes(f.group), f.id);
+    assert.ok(f.art || f.emoji || f.id, f.id);
+  }
+  for (const u of N.PORTION_UNITS) for (const k of ['label', 'one', 'other']) assert.ok(en[`nut.unit.${u}.${k}`], u + k);
+  assert.deepEqual(N.factKeys(['carrot', 'carrot', 'nope']), ['nut.fact.carrot']);
+  const cov = N.coverage(['pork', 'pasta', 'olive-oil', 'lemon']);
+  assert.ok(cov.protein && cov.carb && cov.fat && cov.micro.includes('vitC'));
+});

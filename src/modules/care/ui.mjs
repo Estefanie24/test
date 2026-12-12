@@ -30,10 +30,11 @@ export async function render(main, ctx) {
     const ack = h('input', { type: 'checkbox', id: 'care-ack' });
     const startCam = h('button', { class: 'btn primary', disabled: true }, svg(ICONS.camera), t('care.startCamera'));
     const startSim = h('button', { class: 'btn', disabled: true }, t('care.startTest'));
-    ack.addEventListener('change', () => { startCam.disabled = startSim.disabled = !ack.checked; });
+    const startHint = h('p', { class: 'start-hint', 'aria-live': 'polite' }, t('care.startHint'));
+    ack.addEventListener('change', () => { startCam.disabled = startSim.disabled = !ack.checked; startHint.hidden = ack.checked; });
 
     const exTiles = h('div', { class: 'grid3' }, Object.keys(EXERCISES).map((id) => {
-      const b = h('button', { class: 'tile', 'aria-pressed': String(state.exercise === id) }, svg(ICONS.wave), h('strong', {}, t(`care.ex.${id}`)));
+      const b = h('button', { class: 'tile', 'aria-pressed': String(state.exercise === id) }, svg(ICONS[EX_ICON[id]] ?? ICONS.wave), h('strong', {}, t(`care.ex.${id}`)));
       b.addEventListener('click', () => { state.exercise = id; exTiles.querySelectorAll('.tile').forEach((x) => x.setAttribute('aria-pressed', 'false')); b.setAttribute('aria-pressed', 'true'); howTo.textContent = t(`care.ex.${id}.how`); });
       return b;
     }));
@@ -65,7 +66,7 @@ export async function render(main, ctx) {
       card(h('h2', {}, t('care.chooseExercise')), exTiles, howTo, h('h3', {}, t('care.side')), sideSel),
       card(h('h2', {}, t('care.legendTitle')), h('div', { class: 'legend' }, ['green', 'yellow', 'red', 'unknown'].map((s) => h('span', {}, h('i', { style: { background: COLORS[s] } }), svg(STATUS_ICON[s]), t(`care.legend.${s}`))))),
       consentBox,
-      card(h('div', { class: 'row' }, startCam, startSim), h('p', { class: 'note' }, t('privacy.camera'))),
+      card(startHint, h('div', { class: 'row' }, startCam, startSim), h('p', { class: 'note' }, t('privacy.camera'))),
       await historyCard(ctx)].filter(Boolean));
   };
 
@@ -214,6 +215,8 @@ export async function render(main, ctx) {
   return () => cleanup?.();
 }
 
+const EX_ICON = { 'side-arm-raise': 'exArm', 'mini-squat': 'exSquat', 'standing-march': 'exMarch' };
+
 async function historyCard(ctx) {
   const { t } = ctx;
   if (!ctx.consent.isGranted('care.sessions.store')) return card(h('h2', {}, t('care.history')), h('p', { class: 'note' }, t('care.historyOff')));
@@ -222,5 +225,5 @@ async function historyCard(ctx) {
     const del = h('button', { class: 'btn ghost' }, t('common.delete'));
     del.addEventListener('click', async () => { if (await confirmDialog({ title: t('common.deleteQ'), ok: t('common.delete'), cancel: t('common.cancel'), danger: true })) { await ctx.data.delete(SESSIONS, s.id); ctx.rerender(); } });
     return h('li', { class: 'row between' }, h('div', {}, h('strong', {}, `${t.date(s.date)} · ${t(`care.ex.${s.exerciseId}`)}`), h('p', { class: 'note' }, `${t('care.reps', { n: s.reps })} · ${s.durationS}s${s.feeling ? ` · ${t(`care.feel.${s.feeling}`)}` : ''}`)), del);
-  })) : h('p', { class: 'note' }, t('care.historyEmpty')));
+  })) : h('p', { class: 'note' }, t('care.historyEmpty')), h('p', { class: 'note' }, t('care.recordNote')));
 }

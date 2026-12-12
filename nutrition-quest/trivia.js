@@ -1,0 +1,37 @@
+// Nutrition Quest trivia pool (Kyrosia v0.3). Three questions are drawn at random per quest,
+// without repeating until the whole pool has been used.
+// DRAFT educational content for professional review. Facts are general nutrient facts, not advice.
+// Sources: USDA FoodData Central (fdc.nal.usda.gov); NIH Office of Dietary Supplements fact sheets
+// (ods.od.nih.gov); Harvard T.H. Chan Healthy Eating Plate. See docs/NUTRITION-SOURCES.md.
+window.KY_TRIVIA = [
+  { q: 'Which nutrient is the body’s main fuel during hard exercise?', a: 'Carbohydrate', w: ['Vitamin C', 'Calcium'], src: 'NIH / sports nutrition basics' },
+  { q: 'What does protein from food provide to build and repair body tissues?', a: 'Amino acids', w: ['Fatty acids', 'Electrolytes'], src: 'USDA' },
+  { q: 'Which mineral is lost in the largest amount in sweat?', a: 'Sodium', w: ['Iron', 'Zinc'], src: 'NIH ODS' },
+  { q: 'Which of these foods is a good source of potassium?', a: 'Banana', w: ['White sugar', 'Butter'], src: 'USDA FoodData Central' },
+  { q: 'Which food is high in vitamin C?', a: 'Orange', w: ['Olive oil', 'White rice'], src: 'NIH ODS: Vitamin C' },
+  { q: 'Carrots are high in which vitamin (as beta-carotene)?', a: 'Vitamin A', w: ['Vitamin B12', 'Vitamin D'], src: 'NIH ODS: Vitamin A' },
+  { q: 'Which type of fat makes up most of olive oil?', a: 'Monounsaturated fat', w: ['Trans fat', 'Saturated fat'], src: 'USDA FoodData Central' },
+  { q: 'Which food is a source of omega-3 fats?', a: 'Salmon', w: ['Potato', 'Apple'], src: 'NIH ODS: Omega-3 fatty acids' },
+  { q: 'Together with vitamin D, which mineral is key for strong bones?', a: 'Calcium', w: ['Sodium', 'Iron'], src: 'NIH ODS: Calcium' },
+  { q: 'Vitamin D helps the body absorb which mineral?', a: 'Calcium', w: ['Iron', 'Iodine'], src: 'NIH ODS: Vitamin D' },
+  { q: 'Which group of foods gives fibre?', a: 'Oats, beans and vegetables', w: ['Meat and eggs', 'Oils and butter'], src: 'USDA Dietary Guidelines' },
+  { q: 'Oats contain a soluble fibre called…', a: 'Beta-glucan', w: ['Lactose', 'Collagen'], src: 'USDA / FDA' },
+  { q: 'Inulin, found in chicory root, is a type of…', a: 'Fibre', w: ['Protein', 'Vitamin'], src: 'USDA' },
+  { q: 'Compared with refined grains, whole grains keep the bran and germ, so they have more…', a: 'Fibre', w: ['Added sugar', 'Sodium'], src: 'USDA Dietary Guidelines' },
+  { q: 'Iron from plant foods is absorbed better when eaten with…', a: 'Vitamin C', w: ['Coffee', 'Tea'], src: 'NIH ODS: Iron' },
+  { q: 'Vitamin B12 is found naturally mainly in…', a: 'Animal foods (meat, fish, eggs, dairy)', w: ['Fruits', 'Vegetable oils'], src: 'NIH ODS: Vitamin B12' },
+  { q: 'Which of these vitamins is fat-soluble?', a: 'Vitamin K', w: ['Vitamin C', 'Vitamin B1 (thiamine)'], src: 'NIH ODS' },
+  { q: 'During exercise, sweating mainly helps the body to…', a: 'Control its temperature', w: ['Build muscle', 'Store energy'], src: 'General physiology' },
+  { q: 'Folate is especially important for…', a: 'Making new cells (for example in pregnancy)', w: ['Seeing in the dark', 'Blood clotting'], src: 'NIH ODS: Folate' },
+  { q: 'Which macronutrient gives the most energy per gram?', a: 'Fat', w: ['Protein', 'Carbohydrate'], src: 'USDA' },
+  { q: 'Which foods are sources of magnesium?', a: 'Nuts, seeds and whole grains', w: ['Sugar and candy', 'Butter'], src: 'NIH ODS: Magnesium' },
+  { q: 'Which pair are antioxidant vitamins?', a: 'Vitamins C and E', w: ['Vitamins B12 and D', 'Sodium and chloride'], src: 'NIH ODS' },
+  { q: 'Which plant food gives all the essential amino acids by itself?', a: 'Soy (for example tofu)', w: ['Apple', 'Olive oil'], src: 'USDA' },
+  { q: 'Eating rice and beans together gives…', a: 'All the essential amino acids', w: ['No carbohydrate', 'Vitamin B12'], src: 'USDA' },
+  { q: 'On a balanced plate, about half is usually…', a: 'Vegetables and fruits', w: ['Meat', 'Desserts'], src: 'Harvard Healthy Eating Plate / USDA MyPlate' },
+  { q: 'Which drink hydrates without added sugar?', a: 'Water', w: ['Soda', 'Energy drink'], src: 'CDC' },
+  { q: 'Vitamin K is needed for…', a: 'Blood clotting', w: ['Hearing', 'Hair colour'], src: 'NIH ODS: Vitamin K' },
+  { q: 'Which red pigment is found in tomatoes?', a: 'Lycopene', w: ['Chlorophyll', 'Melanin'], src: 'USDA' },
+  { q: 'Eggs are a source of protein and which vitamin?', a: 'Vitamin B12', w: ['Vitamin C', 'Vitamin K'], src: 'USDA FoodData Central' },
+  { q: 'Thiamine (vitamin B1) is found in good amounts in…', a: 'Pork', w: ['Lemon', 'Olive oil'], src: 'NIH ODS: Thiamin' },
+];

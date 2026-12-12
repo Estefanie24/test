@@ -156,7 +156,29 @@ input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--k-
 table { width: 100%; border-collapse: collapse; font-size: .9rem; }
 th, td { text-align: left; padding: .45rem .3rem; border-bottom: 1px solid var(--k-line); }
 .badge { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; margin: 0 auto .2rem; background: radial-gradient(circle, color-mix(in srgb, var(--k-gold) 55%, #fff), var(--k-gold)); color: var(--k-navy); }
+.ach { display: flex; flex-direction: column; align-items: center; gap: .15rem; font-size: .78rem; color: var(--sub); text-align: center; min-width: 0; }
+.ach strong { color: var(--ink, inherit); line-height: 1.2; }
+/* v0.3 fix: the badge icon inherited the 104px plant size and covered the text */
+.badge .svg, .badge svg { width: 28px !important; height: 28px !important; }
 .badge.off { background: var(--k-line); color: var(--sub); }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 @media (min-width: 900px) { .tabbar { max-width: 720px; margin: 0 auto; border-radius: 20px 20px 0 0; border: 1px solid var(--k-line); } }
+
+/* v0.3: grouped food shelf, placeholders until the Gemini images exist, portions, nutrient notes */
+.food-group + .food-group { margin-top: .6rem; }
+.food-group-title { font-size: .95rem; margin: .4rem 0 .4rem; color: var(--sub); }
+.food-ph { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; font-size: 2.4rem; line-height: 1; font-weight: 700; color: var(--k-navy);
+  background: color-mix(in srgb, var(--k-ivory) 70%, var(--k-teal)); }
+.food-ph.g-protein { background: color-mix(in srgb, var(--k-ivory) 65%, #C0394B); }
+.food-ph.g-carb { background: color-mix(in srgb, var(--k-ivory) 60%, var(--k-gold)); }
+.food-ph.g-fat { background: color-mix(in srgb, var(--k-ivory) 60%, #8DB35A); }
+.food-ph.g-produce { background: color-mix(in srgb, var(--k-ivory) 60%, var(--k-teal)); }
+.food-ph.g-dairy { background: color-mix(in srgb, var(--k-ivory) 60%, var(--k-crystal)); }
+.portion-row { display: grid; grid-template-columns: minmax(0, 1fr) 5.5rem 9rem; gap: .5rem; align-items: center; margin: .35rem 0; }
+.portion-row .portion-name { font-weight: 600; overflow-wrap: anywhere; }
+@media (max-width: 420px) { .portion-row { grid-template-columns: 1fr 1fr; } .portion-row .portion-name { grid-column: 1 / -1; } }
+.facts { text-align: left; max-width: 34rem; margin: 0 auto; }
+.facts ul { margin: .2rem 0 .6rem; padding-left: 1.2rem; }
+.facts li { margin: .15rem 0; }
+.start-hint { color: var(--sub); font-size: .9rem; }

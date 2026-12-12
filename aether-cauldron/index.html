@@ -87,7 +87,7 @@ button:active{transform:scale(.97)}button:focus-visible,#track:focus-visible{out
  <div id="ov"><div><h2>Aether Cauldron</h2>
  <p>You are Elysia, the Celestial Mage. Tilt your phone like an alchemist's tray to steer two glowing essences into the cauldron in the right balance. Shove or shake to ignite a finished potion, or to raise a shield against the shadow knights. Once the balance is right, stir the cauldron by moving the phone in circles (or by dragging a circle over it) before you ignite. Now and then a neon red potion falls: catch it in the cauldron to give Elysia silver power against the knights.</p>
  <div class="btns"><button id="beg">Begin with motion</button><button id="touch">Touch controls only</button><button id="labt">Motion Lab</button><a class="mbtn" href="../index.html#/extras" hidden>Back to menu</a></div>
- <p class="mute">Keys: left and right arrows tilt, space ignites or shields.</p></div></div></div>
+ <p class="mute" id="kykeys">Keys: left and right arrows tilt, space ignites or shields.</p></div></div></div>
 <div id="lab" hidden><div class="labp">
  <div class="row"><h2 style="color:var(--gold);font-size:1.3rem">Motion Lab</h2><button id="labx" class="sm">Close</button></div>
  <p class="mute" id="labst"></p>
@@ -338,6 +338,9 @@ async function enableMotion(){
  if(!motionAsked){addEventListener('deviceorientation',onOrient);addEventListener('devicemotion',onMotion);motionAsked=true}
  motionState='waiting';motionT0=performance.now()}
 $('beg').onclick=async()=>{await enableMotion();reset()};$('touch').onclick=reset;
+// Kyrosia v0.3: computer (mouse and keyboard) detection and hints
+var kyDesk=matchMedia('(hover: hover) and (pointer: fine)').matches;
+if(kyDesk){$('touch').textContent='Play with keyboard and mouse';$('kykeys').textContent='Computer keys: arrows or A / D tilt the tray · Space ignites a finished potion or raises the shield · S stirs · F casts the silver spell · L levels the tray. With the mouse: drag the bar to tilt, or draw circles over the cauldron to stir.'}
 addEventListener('pointerdown',audioInit);addEventListener('keydown',audioInit);
 $('snd').textContent=muted?'Sound off':'Sound on';$('snd').onclick=()=>{audioInit();muted=!muted;if(master)master.gain.value=muted?0:.5;try{localStorage.setItem('aether-mute',muted?'1':'0')}catch(e){}$('snd').textContent=muted?'Sound off':'Sound on'};
 $('mo').onclick=()=>enableMotion();$('tab').onclick=()=>window.open(location.href,'_blank');
@@ -350,7 +353,7 @@ $('lvl').onclick=()=>{offset=rawTilt;tiltS=0;tiltSlider=0;say('Tray levelled')};
 $('act').addEventListener('pointerdown',e=>{e.preventDefault();action()});
 $('spell').addEventListener('pointerdown',e=>{e.preventDefault();castSpell()});
 $('stirb').addEventListener('pointerdown',e=>{e.preventDefault();swirl=Math.max(swirl,4);stir()});
-addEventListener('keydown',e=>{if(e.code==='ArrowLeft')tiltSlider=clamp(tiltSlider-.08,-1,1);else if(e.code==='ArrowRight')tiltSlider=clamp(tiltSlider+.08,-1,1);else if(e.code==='Space'&&!e.repeat){e.preventDefault();action()}else if(e.code==='KeyF')castSpell()});
+addEventListener('keydown',e=>{if(e.code==='ArrowLeft'||e.code==='KeyA')tiltSlider=clamp(tiltSlider-.08,-1,1);else if(e.code==='ArrowRight'||e.code==='KeyD')tiltSlider=clamp(tiltSlider+.08,-1,1);else if(e.code==='KeyS'&&!e.repeat){swirl=Math.max(swirl,4);stir()}else if(e.code==='KeyL')$('lvl').onclick();else if(e.code==='Space'&&!e.repeat){e.preventDefault();action()}else if(e.code==='KeyF')castSpell()});
 
 // ---------- Motion Lab: live sensor test and tuning ----------
 try{const s=JSON.parse(localStorage.getItem('aether-motion')||'{}');if(s.tr)tiltRange=s.tr;if(s.sh)shakeTh=s.sh;if(s.sg)stirGate=s.sg}catch(e){}
@@ -425,7 +428,8 @@ function frame2(now){
  else if(motionState==='denied')m='Motion permission was denied. Reload the page and tap Allow (iPhone: Settings, Safari, Motion and Orientation Access).';
  else if(motionState==='error')m='This browser does not allow motion sensors here. Use the touch controls.';
  else if(motionState==='waiting')m=performance.now()-motionT0>2000?'No sensor data yet. Move the phone. If nothing changes, sensors are blocked in this view: open it in a new tab.':'Waiting for motion sensors...';
- else m='Touch controls: drag the bar to tilt the tray, or tap Enable motion.';
+ else m=kyDesk?'Computer: arrows or A / D tilt the tray, Space ignites or shields, S stirs, F casts the silver spell. You can also drag the bar with the mouse.':'Touch controls: drag the bar to tilt the tray, or tap Enable motion.';
+ if(kyDesk&&motionState==='waiting'&&!motionOn&&performance.now()-motionT0>2000)m='This computer has no motion sensors: play with the keyboard (arrows, Space, S, F) or the mouse.';
  $('motion').textContent=m;$('mo').style.display=motionOn?'none':'';$('tab').style.display=(self!==top&&!motionOn)?'':'none'}
  if(labOpen)updateLab();
  renderer.render(scene,camera);

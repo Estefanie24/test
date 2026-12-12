@@ -111,7 +111,7 @@ button{font:inherit;cursor:pointer}
 .score-badge{background:rgba(56,189,248,0.15);border:1px solid var(--t);padding:4px 10px;border-radius:20px;font-size:13px;font-weight:700;color:var(--t)}
 .topbar-flex{display:flex;justify-content:space-between;align-items:center}
 
-.argyria-home{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:12px;z-index:9999;padding:8px 12px;border:1px solid #7c9fff88;border-radius:999px;background:#11161feF;color:#e7ecf5;text-decoration:none;font-size:13px;font-weight:700}
+.argyria-home{position:static;display:inline-block;margin:calc(env(safe-area-inset-top,0px) + 10px) 0 6px 12px;z-index:1;padding:8px 12px;border:1px solid #7c9fff88;border-radius:999px;background:#11161feF;color:#e7ecf5;text-decoration:none;font-size:13px;font-weight:700}
 .hidden{display:none!important}
 footer{color:var(--dim);font-size:12px;text-align:center;padding-top:10px}
 </style>
@@ -122,17 +122,16 @@ footer{color:var(--dim);font-size:12px;text-align:center;padding-top:10px}
   <div class="alchemical-frame">
     <header>
       <h1>Nutrition <span>Quest</span></h1>
-      <p class="sub">The Bio-Alchemist's Challenge &bull; Argyria Midproject</p>
+      <p class="sub">The Bio-Alchemist's Challenge</p>
     </header>
 
     <!-- SCREEN 1: INTRO & SENSOR PERMISSION -->
     <section id="screen-intro" class="panel" style="margin-top:12px;">
       <h2>Welcome Alchemist</h2>
-      <p style="margin:8px 0 16px;font-size:14px;color:var(--dim);">Master real-world sensor motion—<b>GPS</b> for foraging [cite: 3], <b>Trivia</b> for nutritional literacy, <b>Gyroscope</b> for macro-balancing [cite: 3], and <b>Accelerometer</b> for potion shaking [cite: 3]!</p>
+      <p style="margin:8px 0 16px;font-size:14px;color:var(--dim);">Master real-world sensor motion—<b>GPS</b> for foraging, <b>Trivia</b> for nutritional literacy, and <b>Accelerometer</b> for potion shaking!</p>
       
       <div class="sensor-grid" style="margin-bottom:16px;">
         <div class="sensor-box" id="box-gps"><span class="sicon">📍</span>GPS<div id="status-gps" style="font-size:10px;color:var(--dim)">Ready</div></div>
-        <div class="sensor-box" id="box-gyro"><span class="sicon">📐</span>Gyroscope<div id="status-gyro" style="font-size:10px;color:var(--dim)">Ready</div></div>
         <div class="sensor-box" id="box-accel"><span class="sicon">📳</span>Accelerometer<div id="status-accel" style="font-size:10px;color:var(--dim)">Ready</div></div>
       </div>
 
@@ -146,7 +145,7 @@ footer{color:var(--dim);font-size:12px;text-align:center;padding-top:10px}
         <div class="score-chip" style="font-size:12px;color:var(--t)">Score: <span id="scoreVal">0</span></div>
       </div>
       <p id="activeQuestTitle" style="font-weight:600;font-size:15px;color:var(--gold);margin:0 0 6px;">Post-Workout Muscle Repair</p>
-      <p class="sub" style="margin-bottom:12px;">Forage via GPS [cite: 3] and select 3 optimal functional ingredients.</p>
+      <p class="sub" style="margin-bottom:12px;">Forage via GPS and select 3 optimal functional ingredients.</p>
 
       <div style="background:rgba(56,189,248,0.08);border:1px solid var(--line);padding:10px;border-radius:10px;font-size:12px;margin-bottom:12px;">
         📍 <b>GPS Status:</b> <span id="gpsLocationText">Locating coordinates for ingredient bounty...</span>
@@ -163,6 +162,7 @@ footer{color:var(--dim);font-size:12px;text-align:center;padding-top:10px}
         <h2>Step 2: Nutritional Challenge</h2>
         <div style="font-size:12px;color:var(--gold)">Question <span id="qNum">1</span>/3</div>
       </div>
+      <p style="font-size:11px;color:var(--dim);margin:0 0 8px;">Draft questions for professional review. The source is shown after each answer.</p>
       <p id="quizQuestionText" style="font-weight:600;font-size:14px;margin-bottom:12px;color:var(--ink);"></p>
       <div id="quizOptionsContainer"></div>
       <button id="nextQuizBtn" class="primary-btn hidden" style="margin-top:12px;">Continue to Motion Brewing</button>
@@ -170,17 +170,8 @@ footer{color:var(--dim);font-size:12px;text-align:center;padding-top:10px}
 
     <!-- SCREEN 3: MOTION BREWING -->
     <section id="screen-mix" class="panel hidden" style="margin-top:12px;">
-      <h2>Step 3: Gyroscope Macro-Balance</h2>
-      <p class="sub">Physically <b>tilt your phone</b> (or drag on screen) to keep the Macro Orb inside the green target zone for 5 seconds [cite: 3].</p>
-      
-      <div class="tilt-stage" id="tiltStage">
-        <div class="target-zone">Target</div>
-        <div class="balance-ball" id="balanceBall"></div>
-      </div>
-      <div id="balanceStatus" style="font-size:13px;color:var(--gold);text-align:center;font-weight:600;margin-bottom:14px;">Balance Time: 0.0s / 5.0s</div>
-
-      <h2>Step 4: Accelerometer Shake</h2>
-      <p class="sub">Physically <b>shake your phone</b> (or tap button) to blend and emulsify your elixir [cite: 3].</p>
+      <h2>Step 3: Accelerometer Shake</h2>
+      <p class="sub">Physically <b>shake your phone</b> (or tap button) to blend and emulsify your elixir.</p>
       
       <div class="shake-bar-container">
         <div class="shake-bar-fill" id="shakeBar"></div>
@@ -200,16 +191,17 @@ footer{color:var(--dim);font-size:12px;text-align:center;padding-top:10px}
       </div>
 
       <div style="background:rgba(74,222,128,0.1);border:1px solid rgba(74,222,128,0.3);padding:12px;border-radius:10px;font-size:13px;color:#86efac;margin-bottom:16px;">
-        💡 <b id="insightText">Healthcare Insight:</b> Combining movement-guided pacing with nutrient tracking enhances both physical engagement and metabolic self-awareness [cite: 1].
+        💡 <b id="insightText">Healthcare Insight:</b> Combining movement-guided pacing with nutrient tracking enhances both physical engagement and metabolic self-awareness.
       </div>
 
       <button id="nextQuestBtn" class="primary-btn">Start Next Quest</button>
     </section>
   </div>
 
-  <footer>Argyria Wellness Center &bull; Nutrition Quest Midterm Project</footer>
+  <footer>Kyrosia &bull; Nutrition Quest Explorer &bull; Draft nutrition content for professional review</footer>
 </div>
 
+<script src="trivia.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 
@@ -317,32 +309,14 @@ const INGREDIENTS = [
   { id: 'donut', name: 'Sugary Donut', icon: '🍩', type: 'Sugar' }
 ];
 
-const TRIVIA_QUESTIONS = [
-  {
-    q: "What is the primary role of complex carbohydrates in a post-workout recovery elixir?",
-    options: [
-      { text: "Immediate fat storage", correct: false },
-      { text: "Sustained glycogen replenishment and cellular energy", correct: true },
-      { text: "Rapid insulin spikes without recovery", correct: false }
-    ]
-  },
-  {
-    q: "How does dietary protein contribute to muscle repair after physical exertion?",
-    options: [
-      { text: "It breaks down into amino acids that rebuild torn muscle tissue", correct: true },
-      { text: "It creates instant hydration reserves in blood plasma", correct: false },
-      { text: "It insulates nerve endings during movement", correct: false }
-    ]
-  },
-  {
-    q: "Why are antioxidants like those found in blueberries valuable in nutritional wellness?",
-    options: [
-      { text: "They act as structural proteins for tendons", correct: false },
-      { text: "They neutralize oxidative stress and free radicals generated during exercise", correct: true },
-      { text: "They speed up carbohydrate digestion to seconds", correct: false }
-    ]
-  }
-];
+// v0.3: the question pool is in trivia.js (window.KY_TRIVIA)
+const TRIVIA_QUESTIONS = (window.KY_TRIVIA || []).map(x => ({ q: x.q, src: x.src, options: [{ text: x.a, correct: true }, ...x.w.map(w => ({ text: w, correct: false }))] }));
+let triviaDeck = [];
+function drawTrivia(n) {
+  const out = [];
+  while (out.length < n && TRIVIA_QUESTIONS.length) { if (!triviaDeck.length) triviaDeck = TRIVIA_QUESTIONS.slice().sort(() => Math.random() - 0.5); out.push(triviaDeck.pop()); }
+  return out.map(q => ({ ...q, options: q.options.slice().sort(() => Math.random() - 0.5) }));
+}
 
 let state = {
   questIdx: 0,
@@ -394,7 +368,7 @@ function initSensors() {
         state.gpsActive = true;
         $('box-gps').classList.add('active');
         $('status-gps').textContent = 'Connected';
-        $('gpsLocationText').textContent = `Lat: ${pos.coords.latitude.toFixed(2)}, Lon: ${pos.coords.longitude.toFixed(2)} (Forage Bonus Active!)`;
+        $('gpsLocationText').textContent = 'Location found: forage bonus active! (Used only on this device, never shown or saved.)';
       },
       () => {
         $('gpsLocationText').textContent = 'Simulated GPS Forage Zone active (+50 Bonus)';
@@ -403,17 +377,6 @@ function initSensors() {
     );
   }
 
-  window.addEventListener('deviceorientation', e => {
-    if (e.gamma !== null && e.beta !== null) {
-      state.gyroActive = true;
-      $('box-gyro').classList.add('active');
-      $('status-gyro').textContent = 'Active';
-
-      state.ballPos.x = Math.max(-60, Math.min(60, e.gamma || 0));
-      state.ballPos.y = Math.max(-60, Math.min(60, (e.beta || 0) - 30));
-      updateBallUI();
-    }
-  });
 
   let lastAcc = { x: 0, y: 0, z: 0 };
   window.addEventListener('devicemotion', e => {
@@ -429,21 +392,6 @@ function initSensors() {
   });
 }
 
-const tiltStage = $('tiltStage');
-tiltStage.addEventListener('touchmove', e => {
-  const rect = tiltStage.getBoundingClientRect();
-  const touch = e.touches[0];
-  state.ballPos.x = ((touch.clientX - rect.left) / rect.width - 0.5) * 120;
-  state.ballPos.y = ((touch.clientY - rect.top) / rect.height - 0.5) * 120;
-  updateBallUI();
-});
-
-function updateBallUI() {
-  const ball = $('balanceBall');
-  ball.style.transform = `translate(calc(-50% + ${state.ballPos.x}px), calc(-50% + ${state.ballPos.y}px))`;
-  const dist = Math.sqrt(state.ballPos.x * state.ballPos.x + state.ballPos.y * state.ballPos.y);
-  ball.style.background = dist < 32 ? 'linear-gradient(135deg, var(--green), #22c55e)' : 'linear-gradient(135deg, var(--gold), #f59e0b)';
-}
 
 function renderShelf() {
   const grid = $('shelfGrid');
@@ -479,7 +427,8 @@ $('goToQuizBtn').addEventListener('click', () => {
 });
 
 function loadQuizQuestion() {
-  const qData = TRIVIA_QUESTIONS[state.currentQuizIdx];
+  if (state.currentQuizIdx === 0) state.round = drawTrivia(3);
+  const qData = state.round[state.currentQuizIdx];
   $('qNum').textContent = state.currentQuizIdx + 1;
   $('quizQuestionText').textContent = qData.q;
   $('nextQuizBtn').classList.add('hidden');
@@ -491,6 +440,7 @@ function loadQuizQuestion() {
 
   container.querySelectorAll('.quiz-option').forEach(btn => {
     btn.addEventListener('click', (e) => {
+      if (qData.src) { const s = document.createElement('p'); s.style.cssText = 'font-size:11px;color:var(--dim);margin:6px 0 0'; s.textContent = 'Source: ' + qData.src; container.appendChild(s); }
       const isCorrect = e.target.getAttribute('data-correct') === 'true';
       if (isCorrect) {
         playSound('success');
@@ -509,32 +459,14 @@ function loadQuizQuestion() {
 $('nextQuizBtn').addEventListener('click', () => {
   playSound('click');
   state.currentQuizIdx++;
-  if (state.currentQuizIdx < TRIVIA_QUESTIONS.length) {
+  if (state.currentQuizIdx < state.round.length) {
     loadQuizQuestion();
   } else {
     screenQuiz.classList.add('hidden');
     screenMix.classList.remove('hidden');
-    startBalanceLoop();
   }
 });
 
-function startBalanceLoop() {
-  state.inZoneTime = 0;
-  if (state.balanceTimer) clearInterval(state.balanceTimer);
-
-  state.balanceTimer = setInterval(() => {
-    const dist = Math.sqrt(state.ballPos.x * state.ballPos.x + state.ballPos.y * state.ballPos.y);
-    if (dist < 32) {
-      state.inZoneTime += 0.5;
-      $('balanceStatus').textContent = `Balance Time: ${state.inZoneTime.toFixed(1)}s / 5.0s`;
-      if (state.inZoneTime >= 5.0) {
-        playSound('success');
-        $('balanceStatus').textContent = '✓ Macro Balance Achieved!';
-        checkBrewReady();
-      }
-    }
-  }, 500);
-}
 
 $('manualShakeBtn').addEventListener('click', () => {
   playSound('click');
@@ -551,7 +483,7 @@ function registerShake() {
 }
 
 function checkBrewReady() {
-  if (state.shakeCount >= 10 && state.inZoneTime >= 5.0) {
+  if (state.shakeCount >= 10) {
     $('completeBrewBtn').disabled = false;
   }
 }
@@ -575,7 +507,6 @@ $('completeBrewBtn').addEventListener('click', () => {
   $('resultDetails').innerHTML = `
     <div>📍 <b>GPS Foraging:</b> ${state.gpsActive ? 'Active Fix (+50 pts)' : 'Simulated Fix (+30 pts)'}</div>
     <div>🧠 <b>Nutrition Trivia:</b> +${state.quizScoreBonus} pts earned</div>
-    <div>📐 <b>Gyroscope Tilt:</b> 5.0s Balance Completed</div>
     <div>📳 <b>Accelerometer Shake:</b> 100% Emulsified</div>
     <div>🥗 <b>Selected Ingredients:</b> ${state.selected.join(', ')}</div>
   `;
@@ -592,7 +523,6 @@ $('nextQuestBtn').addEventListener('click', () => {
   $('shakeBar').style.width = '0%';
   $('completeBrewBtn').disabled = true;
   $('goToQuizBtn').disabled = true;
-  $('balanceStatus').textContent = 'Balance Time: 0.0s / 5.0s';
 
   loadQuestDetails();
   screenResult.classList.add('hidden');

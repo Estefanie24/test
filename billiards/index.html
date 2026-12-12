@@ -502,6 +502,9 @@ sb.addEventListener('pointerdown',e=>{e.preventDefault();startCharge()});
 addEventListener('pointerup',release);addEventListener('pointercancel',release);
 addEventListener('keydown',e=>{if(e.code==='Space'&&!e.repeat){e.preventDefault();startCharge()}});
 addEventListener('keyup',e=>{if(e.code==='Space')release()});
+// Kyrosia v0.3: computer controls (fine aim with the arrows, Shift for very fine; V view; R new rack)
+var kyDesk=matchMedia('(hover: hover) and (pointer: fine)').matches;
+addEventListener('keydown',e=>{if(e.code==='ArrowLeft'||e.code==='ArrowRight'){e.preventDefault();const d=aimDir(),a=Math.atan2(d.y,d.x)+(e.code==='ArrowLeft'?-1:1)*(e.shiftKey?.005:.03);aim.set(cue.x+Math.cos(a),cue.z+Math.sin(a))}else if(e.code==='KeyV'&&!e.repeat)$('view').onclick();else if(e.code==='KeyR'&&!e.repeat)rack()});
 $('view').onclick=()=>{const m=['angled','top','room','close'];viewMode=m[(m.indexOf(viewMode)+1)%4];$('view').textContent='View: '+({angled:'Angled',top:'Top',room:'Room',close:'Close'})[viewMode];camTargets();if(viewMode==='close')say('Close view: numbers float above each ball')};
 $('rack').onclick=rack;
 $('theme').onchange=e=>{audio();applyTheme(e.target.value)};
@@ -643,7 +646,7 @@ function mtUpdate(){const b=$('mo');b.textContent=mtOn?'Motion on':'Enable motio
  else if(mtState==='denied')m='Permission denied. Reload the page and tap Allow.';
  else if(mtState==='insecure')m='Motion needs the https website link, not a file.';
  else if(mtState==='error')m='Motion sensors are not available here. Use touch aiming.';
- else m='Aim by tilting the phone, strike by shoving it forward.';
+ else m=kyDesk?'Computer: move the mouse (or the arrow keys) to aim, hold Space or Hold to strike to set the power, release to shoot. V changes the view, R starts a new rack.':'Aim by tilting the phone, strike by shoving it forward.';
  $('mstat').textContent=m}
 function mtSync(){$('rng').value=mtRange;$('rngv').textContent=mtRange;$('shs').value=mtShove;$('shsv').textContent=mtShove;$('asp').value=mtSpeed;$('aspv').textContent=mtSpeed.toFixed(1)}
 function mtLabUI(){const dd=mtGamma-mtOff;mtMeter*=.92;
